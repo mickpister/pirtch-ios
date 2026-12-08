@@ -1,6 +1,7 @@
 // Copyright © 2023 Pirtch gGmbH. All rights reserved.
 
 import Foundation
+import PirtchCommon
 
 private let maxCampaignsToRemember = 25
 private let dismissedCampaignsKey = "dismissed_donation_campaigns"
@@ -45,6 +46,10 @@ extension Pirtch.Entity {
         static public func isEligibleForDonationsBanner(
             domain: String, accountCreationDate: Date
         ) -> Bool {
+            // No request is made unless a real donation API is configured (Endpoints.xcconfig; localhost = off).
+            guard ExternalEndpoints.isEnabled(ExternalEndpoints.donationCampaignsAPIURLString) else {
+                return false
+            }
             guard
                 let minDateForDonations = Calendar.current.date(
                     byAdding: .day, value: -minDaysAccountAgeForDonations,
