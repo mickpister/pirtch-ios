@@ -33,7 +33,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         // Setup notification
         UNUserNotificationCenter.current().delegate = self
-        application.registerForRemoteNotifications()
+        // Remote (APNs) push is disabled: it needs an Apple developer account, and the push relay
+        // (app.joinpirtch.org/relay-to) does not exist. In-app notifications still work via
+        // polling/streaming. registrationStatus stays `.registering`, so NotificationService
+        // never subscribes the account to a push endpoint.
         
         // increase app process count
         var count = UserDefaults.shared.processCompletedCount

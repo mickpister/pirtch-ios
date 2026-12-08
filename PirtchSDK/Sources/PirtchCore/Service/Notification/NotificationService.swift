@@ -118,6 +118,10 @@ public final class NotificationService {
 
 extension NotificationService {
     private func requestNotificationPermissionAndPerform(_ updateOperation: UpdateOperation) async throws {
+        // Remote (APNs) push is disabled (no Apple developer account, no push relay), so never
+        // prompt for notification permission or register a push subscription.
+        return
+        #if false
         let center = UNUserNotificationCenter.current()
         let granted = try await center.requestAuthorization(options: [.alert, .sound, .badge])
         if case .allAccounts = updateOperation {
@@ -143,6 +147,7 @@ extension NotificationService {
         case (false, _):
             break
         }
+        #endif
     }
 }
 
