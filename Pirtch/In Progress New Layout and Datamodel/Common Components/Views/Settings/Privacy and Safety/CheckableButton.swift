@@ -1,4 +1,4 @@
-// Copyright © 2024 Mastodon gGmbH. All rights reserved.
+// Copyright © 2024 Pirtch gGmbH. All rights reserved.
 
 import SwiftUI
 import PirtchAsset
