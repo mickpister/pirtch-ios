@@ -2530,7 +2530,7 @@
 		};
 		FBA2EA992E1C0CEA005ADEF0 /* XCRemoteSwiftPackageReference "MastoParse" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/pirtch/MastoParse.git";
+			repositoryURL = "https://github.com/mastodon/MastoParse.git";
 			requirement = {
 				branch = main;
 				kind = branch;

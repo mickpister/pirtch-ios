@@ -16,7 +16,7 @@ permissions:
 jobs:
   upload-translations:
     runs-on: ubuntu-latest
-    if: github.repository == 'pirtch/pirtch-ios'
+    if: github.repository == 'mickpister/pirtch-ios'
 
     steps:
       - name: Checkout

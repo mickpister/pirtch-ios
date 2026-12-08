@@ -13,15 +13,16 @@ on:
     branches:
       - develop
 
-# macOS environments: https://github.com/actions/virtual-environments/tree/main/images/macos
+# macOS environments: https://github.com/actions/runner-images/tree/main/images/macos
 
 jobs:
   build:
     name: CI build
     runs-on: xcode-27
+    timeout-minutes: 60
     steps:
       - name: Repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
       - name: Setup Build Environment
         env:
           NotificationEndpointDebug: ${{ secrets.NotificationEndpointDebug }}

@@ -6,17 +6,42 @@ on:
       - develop
       - release*
 jobs:
+  # App Store deployment needs signing secrets (MATCH_*, APPSTORE_*).
+  # Without them this run finishes green and skips the deploy job.
+  check_secrets:
+    name: Check deploy secrets
+    runs-on: ubuntu-latest
+    outputs:
+      has_secrets: ${{ steps.check.outputs.has_secrets }}
+    steps:
+      - id: check
+        env:
+          MATCH_SSH_PRIVATE_KEY: ${{ secrets.MATCH_SSH_PRIVATE_KEY }}
+          MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+          APPSTORE_PRIVATE_KEY: ${{ secrets.APPSTORE_PRIVATE_KEY }}
+        run: |
+          if [ -n "$MATCH_SSH_PRIVATE_KEY" ] && [ -n "$MATCH_PASSWORD" ] && [ -n "$APPSTORE_PRIVATE_KEY" ]; then
+            echo "has_secrets=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_secrets=false" >> "$GITHUB_OUTPUT"
+            echo "App Store signing secrets are not configured; skipping deploy."
+          fi
   deploy_appstore:
     name: Deploy App Store
+    needs: check_secrets
+    if: needs.check_secrets.outputs.has_secrets == 'true'
     runs-on: xcode-27
+    timeout-minutes: 90
+    permissions:
+      contents: write
     steps:
       - name: Install SSH key
-        uses: webfactory/ssh-agent@v0.5.3
+        uses: webfactory/ssh-agent@v0.9.0
         with:
           ssh-private-key: |
             ${{ secrets.MATCH_SSH_PRIVATE_KEY }}
       - name: Checkout Repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - name: Setup Build Environment

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-brew install swiftgen@6.6.2
+brew install swiftgen
 
 # Install Ruby Bundler
 gem install bundler:2.5.21
