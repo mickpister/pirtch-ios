@@ -1,6 +1,6 @@
 # Pirtch for iOS
 
-> Pirtch is a fork of the official [Mastodon for iOS](https://github.com/mastodon/mastodon-ios) app (GPL-3). Upstream copyright and license notices are retained.
+> Pirtch is a fork of the official [Pirtch for iOS](https://github.com/pirtch/pirtch-ios) app (GPL-3). Upstream copyright and license notices are retained.
 
 [![CI](https://github.com/pirtch/pirtch-ios/actions/workflows/build-only.yml/badge.svg)](https://github.com/pirtch/pirtch-ios/actions/workflows/build-only.yml) [![Crowdin](https://badges.crowdin.net/pirtch-for-ios/localized.svg)](https://crowdin.com/project/pirtch-for-ios)
 
