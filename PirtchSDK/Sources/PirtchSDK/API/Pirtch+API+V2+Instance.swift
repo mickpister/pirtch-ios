@@ -14,7 +14,7 @@ extension Pirtch.API.V2.Instance {
     /// # Last Update
     ///   2022/12/09
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/instance/)
+    ///   [Document](https://docs.joinpirtch.org/methods/instance/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

@@ -77,7 +77,7 @@ extension PirtchSDKTests {
     func testRetrieveAccountInfo() throws {
         let theExpectation = expectation(description: "Verify Account Credentials")
 
-        Pirtch.API.Account.accountInfo(session: session, domain: "mastodon.online", userID: "1", authorization: nil)
+        Pirtch.API.Account.accountInfo(session: session, domain: "pirtch.online", userID: "1", authorization: nil)
         .receive(on: DispatchQueue.main)
         .sink { completion in
             switch completion {

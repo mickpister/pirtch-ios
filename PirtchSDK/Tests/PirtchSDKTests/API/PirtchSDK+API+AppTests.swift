@@ -18,7 +18,7 @@ extension PirtchSDKTests {
     func _testCreateAnApplication(domain: String) async throws {
         let query = Pirtch.API.App.CreateQuery(
             clientName: "XCTest",
-            redirectURIs: "pirtch://joinmastodon.org/oauth",
+            redirectURIs: "pirtch://joinpirtch.org/oauth",
             website: nil
         )
         let response = try await Pirtch.API.App.create(session: session, domain: domain, query: query)

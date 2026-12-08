@@ -39,7 +39,7 @@ extension PirtchSDKTests {
     
     func testInstanceRules() throws {
         switch domain {
-        case "mastodon.online":     break
+        case "pirtch.online":     break
         default:                    return
         }
         

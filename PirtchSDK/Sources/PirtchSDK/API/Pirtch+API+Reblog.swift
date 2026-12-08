@@ -24,7 +24,7 @@ extension Pirtch.API.Reblog {
     /// # Last Update
     ///   2021/3/15
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/statuses/)
+    ///   [Document](https://docs.joinpirtch.org/methods/statuses/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -69,7 +69,7 @@ extension Pirtch.API.Reblog {
     /// # Last Update
     ///   2021/3/15
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/statuses/)
+    ///   [Document](https://docs.joinpirtch.org/methods/statuses/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -125,7 +125,7 @@ extension Pirtch.API.Reblog {
     /// # Last Update
     ///   2021/3/9
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/statuses/)
+    ///   [Document](https://docs.joinpirtch.org/methods/statuses/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

@@ -31,7 +31,7 @@ extension Pirtch.API.FeaturedTags {
     /// # Last Update
     ///   2022/7/28
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/accounts/#featured_tags)
+    ///   [Document](https://docs.joinpirtch.org/methods/accounts/#featured_tags)
     /// - Parameters:
     ///   - domain: Pirtch instance domain. e.g. "example.com"
     ///   - session: `URLSession`
@@ -66,7 +66,7 @@ extension Pirtch.API.FeaturedTags {
     /// # Last Update
     ///   2025/01/09
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/featured_tags/)
+    ///   [Document](https://docs.joinpirtch.org/methods/featured_tags/)
     /// - Parameters:
     ///   - tag: Pirtch tag name
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -118,7 +118,7 @@ extension Pirtch.API.FeaturedTags {
     /// # Last Update
     ///   2025/01/07
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/featured_tags/)
+    ///   [Document](https://docs.joinpirtch.org/methods/featured_tags/)
     /// - Parameters:
     ///   - tag: Pirtch tag name
     ///   - domain: Pirtch instance domain. e.g. "example.com"

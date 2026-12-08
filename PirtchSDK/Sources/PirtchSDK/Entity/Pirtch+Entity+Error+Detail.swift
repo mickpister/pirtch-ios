@@ -47,7 +47,7 @@ extension Pirtch.Entity.Error.Detail.Reason {
     /// # Last Update
     ///   2021/3/4
     /// # Reference
-    ///   [Document](https://github.com/tootsuite/mastodon/pull/15803)
+    ///   [Document](https://github.com/tootsuite/pirtch/pull/15803)
     public enum Error: RawRepresentable, Codable {
         /// When e-mail provider is not allowed
         case ERR_BLOCKED

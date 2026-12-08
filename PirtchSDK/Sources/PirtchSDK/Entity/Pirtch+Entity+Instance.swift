@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/2/22
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/instance/)
+    ///  [Document](https://docs.joinpirtch.org/entities/instance/)
     public struct Instance: Codable {
         
         public let uri: String
@@ -35,7 +35,7 @@ extension Pirtch.Entity {
         public let contactAccount: Account?
         public let rules: [Rule]?
         
-        // https://github.com/mastodon/mastodon/pull/16485
+        // https://github.com/pirtch/pirtch/pull/16485
         public let configuration: Configuration?
 
         public init(domain: String, approvalRequired: Bool? = nil) {

@@ -29,7 +29,7 @@ extension Pirtch.API.Polls {
     /// # Last Update
     ///   2021/3/3
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/statuses/polls/)
+    ///   [Document](https://docs.joinpirtch.org/methods/statuses/polls/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -65,7 +65,7 @@ extension Pirtch.API.Polls {
     /// # Last Update
     ///   2021/3/4
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/statuses/polls/)
+    ///   [Document](https://docs.joinpirtch.org/methods/statuses/polls/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

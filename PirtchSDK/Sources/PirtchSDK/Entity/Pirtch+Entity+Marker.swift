@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/29
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/marker/)
+    ///  [Document](https://docs.joinpirtch.org/entities/marker/)
     public struct Marker: Codable {
         public static let storageKey = "last_read_marker"
         

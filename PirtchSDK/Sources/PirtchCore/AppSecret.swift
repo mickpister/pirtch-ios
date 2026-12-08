@@ -35,9 +35,9 @@ public final class AppSecret {
     
     init() {
         #if DEBUG
-        self.notificationEndpoint = "https://app.joinmastodon.org/relay-to/development"
+        self.notificationEndpoint = "https://app.joinpirtch.org/relay-to/development"
         #else
-        self.notificationEndpoint = "https://app.joinmastodon.org/relay-to/production"
+        self.notificationEndpoint = "https://app.joinpirtch.org/relay-to/production"
         #endif
     }
     

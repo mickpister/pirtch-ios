@@ -17,7 +17,7 @@ extension APIService {
     private static let clientName = "Pirtch for iOS"
     #endif
 
-    private static let appWebsite = "https://app.joinmastodon.org/ios"
+    private static let appWebsite = "https://app.joinpirtch.org/ios"
     
     public func createApplication(domain: String) async throws -> Pirtch.Entity.Application {
         let query = Pirtch.API.App.CreateQuery(

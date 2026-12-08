@@ -18,7 +18,7 @@ public final class APIService {
     public static let shared = { APIService() }()
     
     public static let callbackURLScheme = "pirtch"
-    nonisolated public static let oauthCallbackURL = "pirtch://joinmastodon.org/oauth"
+    nonisolated public static let oauthCallbackURL = "pirtch://joinpirtch.org/oauth"
 
     // internal
     let session: URLSession

@@ -2,7 +2,7 @@
 
 import Foundation
 import CoreDataStack // for PirtchAttachment
-import MastodonMeta
+import PirtchMeta
 import PirtchSDK
 
 extension [Pirtch.Entity.Attachment]? {

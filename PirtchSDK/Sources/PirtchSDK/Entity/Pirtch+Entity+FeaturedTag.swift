@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/28
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/featuredtag/)
+    ///  [Document](https://docs.joinpirtch.org/entities/featuredtag/)
     public struct FeaturedTag: Codable, Hashable {
         public typealias ID = String
         

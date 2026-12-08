@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/3/4
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/error/)
+    ///  [Document](https://docs.joinpirtch.org/entities/error/)
     public struct Error: Codable {
         public let error: String
         public let errorDescription: String?

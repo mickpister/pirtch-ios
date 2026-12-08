@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/28
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/field/)
+    ///  [Document](https://docs.joinpirtch.org/entities/field/)
     public struct Field: Codable, Sendable, Hashable {
         public let name: String
         public let value: String

@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/28
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/attachment/)
+    ///  [Document](https://docs.joinpirtch.org/entities/attachment/)
     public struct Attachment: Codable, Sendable {
         
         public typealias ID = String
@@ -84,7 +84,7 @@ extension Pirtch.Entity.Attachment {
 
 extension Pirtch.Entity.Attachment {
     /// # Reference
-    ///   https://github.com/tootsuite/mastodon/blob/v3.3.0/app/models/media_attachment.rb
+    ///   https://github.com/tootsuite/pirtch/blob/v3.3.0/app/models/media_attachment.rb
     public struct Meta: Codable, Sendable {
         public let original: Format?
         public let small: Format?

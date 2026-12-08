@@ -18,7 +18,7 @@ extension Pirtch.API.Account {
     /// Version history:
     /// 3.4.0 - added
     /// # Reference
-    /// [Document](https://docs.joinmastodon.org/methods/emails/)
+    /// [Document](https://docs.joinpirtch.org/methods/emails/)
     public static func resendConfirmationEmail(
         session: URLSession,
         domain: String,

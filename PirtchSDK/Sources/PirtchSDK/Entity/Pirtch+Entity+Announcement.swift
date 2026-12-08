@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/28
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/announcement/)
+    ///  [Document](https://docs.joinpirtch.org/entities/announcement/)
     public struct Announcement: Codable, Sendable {
         
         public typealias ID = String

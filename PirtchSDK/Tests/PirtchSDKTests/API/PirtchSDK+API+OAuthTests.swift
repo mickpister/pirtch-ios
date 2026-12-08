@@ -16,11 +16,11 @@ extension PirtchSDKTests {
     }
     
     func _testOAuthAuthorize(domain: String) throws {
-        let query = Pirtch.API.OAuth.AuthorizeQuery(clientID: "StubClientID", redirectURI: "pirtch://joinmastodon.org/oauth")
+        let query = Pirtch.API.OAuth.AuthorizeQuery(clientID: "StubClientID", redirectURI: "pirtch://joinpirtch.org/oauth")
         let authorizeURL = Pirtch.API.OAuth.authorizeURL(domain: domain, query: query)
         XCTAssertEqual(
             authorizeURL.absoluteString,
-            "\(URL.httpScheme(domain: domain))://\(domain)/oauth/authorize?response_type=code&client_id=StubClientID&redirect_uri=pirtch://joinmastodon.org/oauth&scope=read%20write%20follow%20push"
+            "\(URL.httpScheme(domain: domain))://\(domain)/oauth/authorize?response_type=code&client_id=StubClientID&redirect_uri=pirtch://joinpirtch.org/oauth&scope=read%20write%20follow%20push"
         )
     }
 

@@ -23,7 +23,7 @@ extension Pirtch.API.Instance {
     /// # Last Update
     ///   2021/2/5
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/instance/)
+    ///   [Document](https://docs.joinpirtch.org/methods/instance/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -87,7 +87,7 @@ extension Pirtch.API.Instance {
     /// - Returns: A ``PirtchSDK.Pirtch.Entity.ExtendedDescription``
     ///
     /// ## Reference:
-    /// [Document](https://docs.joinmastodon.org/methods/instance/#extended_description)
+    /// [Document](https://docs.joinpirtch.org/methods/instance/#extended_description)
     public static func extendedDescription(
         session: URLSession,
         authorization: Pirtch.API.OAuth.Authorization?,

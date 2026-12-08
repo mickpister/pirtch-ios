@@ -8,7 +8,7 @@ extension Pirtch.Entity.V2 {
     /// # Last Update
     ///   2025/03/24
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/instance/)
+    ///  [Document](https://docs.joinpirtch.org/entities/instance/)
     public struct Instance: Codable {
 
         public let domain: String?
@@ -26,7 +26,7 @@ extension Pirtch.Entity.V2 {
         public let contact: Pirtch.Entity.V2.Instance.Contact?
         public let rules: [Pirtch.Entity.Instance.Rule]?
         
-        // https://github.com/mastodon/mastodon/pull/16485
+        // https://github.com/pirtch/pirtch/pull/16485
         public let configuration: Configuration?
 
         public init(domain: String, approvalRequired: Bool? = nil) {

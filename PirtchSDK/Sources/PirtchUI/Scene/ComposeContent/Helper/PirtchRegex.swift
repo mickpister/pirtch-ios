@@ -47,7 +47,7 @@ public enum PirtchRegex {
     public enum Search {
         public static let username = "^@?[a-z0-9_-]+(@[\\S]+)?$"
 
-        /// See: https://github.com/mastodon/mastodon/blob/main/app/javascript/mastodon/utils/hashtags.ts
+        /// See: https://github.com/pirtch/pirtch/blob/main/app/javascript/pirtch/utils/hashtags.ts
         public static var hashtag: String {
             let word = "\\p{L}\\p{M}\\p{N}\\p{Pc}"
             let alpha = "\\p{L}\\p{M}"

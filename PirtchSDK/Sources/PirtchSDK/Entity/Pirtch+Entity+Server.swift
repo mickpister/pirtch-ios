@@ -58,7 +58,7 @@ extension Pirtch.Entity {
         }
         
         public static var pirtchDotSocial: Server {
-            return Server(domain: "mastodon.social", instance: Instance(domain: "mastodon.social"))
+            return Server(domain: "pirtch.social", instance: Instance(domain: "pirtch.social"))
         }
     }
 }

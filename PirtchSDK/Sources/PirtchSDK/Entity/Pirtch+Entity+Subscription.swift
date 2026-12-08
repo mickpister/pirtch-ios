@@ -16,7 +16,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/4/26
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/pushsubscription/)
+    ///  [Document](https://docs.joinpirtch.org/entities/pushsubscription/)
     public struct Subscription: Codable {
         // Base
         public let id: String

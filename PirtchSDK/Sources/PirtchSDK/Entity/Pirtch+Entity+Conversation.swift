@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/28
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/conversation/)
+    ///  [Document](https://docs.joinpirtch.org/entities/conversation/)
     public struct Conversation: Codable {
         public typealias ID = String
         

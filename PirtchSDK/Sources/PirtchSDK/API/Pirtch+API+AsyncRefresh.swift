@@ -25,7 +25,7 @@ extension Pirtch.API.AsyncRefresh {
     /// # Last Update
     ///   2025/11/21
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/async_refreshes/)
+    ///   [Document](https://docs.joinpirtch.org/methods/async_refreshes/)
     /// - Parameters:
     ///   - asyncRefreshID: id of the ongoing AsyncRefresh query you want to check.  This comes from an AsyncRefresh header returned with a previous API query response as an AsyncRefreshAvailable object.
     ///   - session: `URLSession`

@@ -22,7 +22,7 @@ extension Pirtch.API.Account {
     /// - Since: 4.0.0
     /// - Version: 4.0.3
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/followed_tags/)
+    ///   [Document](https://docs.joinpirtch.org/methods/followed_tags/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

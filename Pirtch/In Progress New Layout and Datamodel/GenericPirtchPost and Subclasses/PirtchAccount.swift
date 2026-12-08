@@ -151,7 +151,7 @@ extension PirtchAccount.DisplayInfo: FromAccountEntityDerivable {
             potentiallyAnimated: entity.avatar,
             definitelyStatic: entity.avatarStatic,
             fallback: fallbackAvatarURL(
-                fromCurrentUserDomain: "mastodon.social"))!
+                fromCurrentUserDomain: "pirtch.social"))!
         let headerImage = ImageUrl(
             potentiallyAnimated: entity.header,
             definitelyStatic: entity.headerStatic,

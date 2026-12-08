@@ -23,7 +23,7 @@ extension Pirtch.API.CustomEmojis {
     /// # Last Update
     ///   2021/3/15
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/instance/custom_emojis/)
+    ///   [Document](https://docs.joinpirtch.org/methods/instance/custom_emojis/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

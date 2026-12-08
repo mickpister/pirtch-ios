@@ -1,4 +1,4 @@
-git_url("git@github.com:mastodon/mastodon-ios-match.git")
+git_url("git@github.com:pirtch/pirtch-ios-match.git")
 storage_mode("git")
 git_branch("main")
 type("appstore") # The default type, can be: appstore, adhoc, enterprise or development
@@ -11,4 +11,4 @@ app_identifier([
   "org.joinpirtch.app.OpenInActionExtension",
   "org.joinpirtch.app.WidgetExtension"
 ])
-# username("fastlane@joinmastodon.org")
+# username("fastlane@joinpirtch.org")

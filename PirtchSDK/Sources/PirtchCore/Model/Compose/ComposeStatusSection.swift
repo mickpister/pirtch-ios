@@ -9,7 +9,7 @@ import UIKit
 import Combine
 import CoreData
 import MetaTextKit
-import MastodonMeta
+import PirtchMeta
 import AlamofireImage
 
 public enum ComposeStatusSection: Equatable, Hashable {

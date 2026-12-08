@@ -14,12 +14,12 @@
     },
     {
       "id" : "9DA3EAE9-A502-49E9-BC74-5ED71250F4A8",
-      "name" : "mastodon.social",
+      "name" : "pirtch.social",
       "options" : {
         "environmentVariableEntries" : [
           {
             "key" : "domain",
-            "value" : "mastodon.social"
+            "value" : "pirtch.social"
           }
         ]
       }
@@ -50,12 +50,12 @@
     },
     {
       "id" : "C229D9A6-6A83-4AF9-8A71-ADD1AD2AD9D8",
-      "name" : "mastodon.online",
+      "name" : "pirtch.online",
       "options" : {
         "environmentVariableEntries" : [
           {
             "key" : "domain",
-            "value" : "mastodon.online"
+            "value" : "pirtch.online"
           }
         ]
       }

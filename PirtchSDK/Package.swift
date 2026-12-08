@@ -41,11 +41,11 @@ let package = Package(
         .package(url: "https://github.com/apple/swift-nio.git", from: "2.0.0"),
         .package(url: "https://github.com/Flipboard/FLAnimatedImage.git", from: "1.0.0"),
         .package(url: "https://github.com/kishikawakatsumi/KeychainAccess.git", from: "4.2.2"),
-        .package(url: "https://github.com/mastodon/MetaTextKit.git", branch: "2.2.5-xcode16"),
+        .package(url: "https://github.com/pirtch/MetaTextKit.git", branch: "2.2.5-xcode16"),
         .package(url: "https://github.com/SDWebImage/SDWebImage.git", from: "5.12.0"),
         .package(url: "https://github.com/SDWebImage/SDWebImageSwiftUI.git", from: "3.1.4"),
         .package(url: "https://github.com/NextLevel/NextLevelSessionExporter.git", revision: "1fd5ad50fa415b4b197e9b05c0cdd3cc2ee6731e"),
-        .package(url: "https://github.com/mastodon/Bodega.git", branch: "require_ios15")
+        .package(url: "https://github.com/pirtch/Bodega.git", branch: "require_ios15")
     ],
     targets: [
         // Targets are the basic building blocks of a package. A target can define a module or a test suite.

@@ -211,7 +211,7 @@ extension PirtchUISnapshotTests {
     
     func testSnapshotServerRules() async throws {
         try await snapshot(name: "ServerRules") { app in
-            let domain = "mastodon.social"
+            let domain = "pirtch.social"
             try await coordinateToOnboarding(app: app, page: .serverRules(domain: domain))
             try await Task.sleep(nanoseconds: .second * 3)
         }

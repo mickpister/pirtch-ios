@@ -24,7 +24,7 @@ extension Pirtch.API.Statuses {
     /// # Last Update
     ///   2021/3/10
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/statuses/)
+    ///   [Document](https://docs.joinpirtch.org/methods/statuses/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -68,7 +68,7 @@ extension Pirtch.API.Statuses {
     /// # Last Update
     ///   2021/3/18
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/statuses/)
+    ///   [Document](https://docs.joinpirtch.org/methods/statuses/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -180,7 +180,7 @@ extension Pirtch.API.Statuses {
     /// # Last Update
     ///   2021/5/7
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/statuses/)
+    ///   [Document](https://docs.joinpirtch.org/methods/statuses/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -355,7 +355,7 @@ extension Pirtch.API.Statuses {
     /// # Last Update
     ///   2021/4/12
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/statuses/)
+    ///   [Document](https://docs.joinpirtch.org/methods/statuses/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -391,7 +391,7 @@ extension Pirtch.API.Statuses {
     /// Stops or resumes notifications for the thread this post belongs to.
     ///
     /// # Reference
-    /// [Document](https://docs.joinmastodon.org/methods/statuses/#mute)
+    /// [Document](https://docs.joinpirtch.org/methods/statuses/#mute)
     public static func muteConversation(
         _ mute: Bool,
         session: URLSession,

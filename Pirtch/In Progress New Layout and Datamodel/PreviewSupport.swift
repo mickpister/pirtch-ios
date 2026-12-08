@@ -8,8 +8,8 @@ import PirtchSDK
 private let basicStatusJSON = """
     {
       "id": "110000000000000001",
-      "uri": "https://mastodon.social/users/testodon/statuses/110000000000000001",
-      "url": "https://mastodon.social/@testodon/110000000000000001",
+      "uri": "https://pirtch.social/users/testodon/statuses/110000000000000001",
+      "url": "https://pirtch.social/@testodon/110000000000000001",
       "created_at": "\(ISO8601DateFormatter().string(from: .now))",
       "content": "<p>This is a basic post.</p>",
       "visibility": "public",
@@ -24,8 +24,8 @@ private let basicStatusJSON = """
       "account": {
         "id": "1",
         "username": "testodon",
-        "acct": "testodon@mastodon.social",
-        "url": "https://mastodon.social/@testodon",
+        "acct": "testodon@pirtch.social",
+        "url": "https://pirtch.social/@testodon",
         "display_name": "Testodon",
         "note": "",
         "avatar": "",
@@ -51,7 +51,7 @@ enum PostPreviewModel {
         case .basicPost:
             do {
                 let status = try decoder.decode(Pirtch.Entity.Status.self, from: Data(basicStatusJSON.utf8))
-                let post = GenericPirtchPost.fromStatus(status, authenticatedDomain: "mastodon.social")
+                let post = GenericPirtchPost.fromStatus(status, authenticatedDomain: "pirtch.social")
                 let viewModel = PirtchPostViewModel(post.initialDisplayInfo(), displayType: .standard)
                 viewModel.initialSetFullPost(post)
                 return viewModel

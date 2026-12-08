@@ -23,7 +23,7 @@ extension Pirtch.API.Subscriptions {
     /// # Last Update
     ///   2021/4/25
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/notifications/push/)
+    ///   [Document](https://docs.joinpirtch.org/methods/notifications/push/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -57,7 +57,7 @@ extension Pirtch.API.Subscriptions {
     /// # Last Update
     ///   2021/4/25
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/notifications/push/)
+    ///   [Document](https://docs.joinpirtch.org/methods/notifications/push/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -89,7 +89,7 @@ extension Pirtch.API.Subscriptions {
     /// # Last Update
     ///   2021/4/25
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/notifications/push/)
+    ///   [Document](https://docs.joinpirtch.org/methods/notifications/push/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -124,7 +124,7 @@ extension Pirtch.API.Subscriptions {
     /// # Last Update
     ///   2021/4/26
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/notifications/push/)
+    ///   [Document](https://docs.joinpirtch.org/methods/notifications/push/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

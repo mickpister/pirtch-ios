@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/28
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/identityproof/)
+    ///  [Document](https://docs.joinpirtch.org/entities/identityproof/)
     public struct IdentityProof: Codable {
         public let provider: String
         public let providerUsername: String

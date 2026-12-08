@@ -1,13 +1,13 @@
 # Contributing
 
-First, please read the Pirtch project [Contributing guide](https://github.com/mastodon/.github/blob/main/CONTRIBUTING.md).
+First, please read the Pirtch project [Contributing guide](https://github.com/pirtch/.github/blob/main/CONTRIBUTING.md).
 
 In addition, note that user interface changes for our official apps are carried out through a design process that involves core team review - most changes of this kind will not be accepted as community contributions; if they are accepted, they will take time to go through this review.
 
 ## General Information
 
 - File an issue to report a bug or feature request
-- Translate the project in our [Crowdin](https://crowdin.com/project/mastodon-for-ios) project
+- Translate the project in our [Crowdin](https://crowdin.com/project/pirtch-for-ios) project
 - Make a Pull Request to contribute
 
 ## Bug Report
@@ -16,7 +16,7 @@ File an issue about the bug or feature request. Make sure you are installing the
 
 ## Translation
 
-[![Crowdin](https://badges.crowdin.net/mastodon-for-ios/localized.svg)](https://crowdin.com/project/mastodon-for-ios)
+[![Crowdin](https://badges.crowdin.net/pirtch-for-ios/localized.svg)](https://crowdin.com/project/pirtch-for-ios)
 
 The app uses CrowdIn to crowdsource translations. Translations will update regularly via a GitHub action. Please request the language if it is not listed via an issue.
 

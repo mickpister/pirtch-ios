@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/29
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/scheduledstatus/)
+    ///  [Document](https://docs.joinpirtch.org/entities/scheduledstatus/)
     public struct ScheduledStatus: Codable {
         public typealias ID = String
         

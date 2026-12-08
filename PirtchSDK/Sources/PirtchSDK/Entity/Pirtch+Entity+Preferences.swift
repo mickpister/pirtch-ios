@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/29
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/preferences/)
+    ///  [Document](https://docs.joinpirtch.org/entities/preferences/)
     public struct Preferences: Codable {
         public let postingDefaultVisibility: Visibility
         public let postingDefaultSensitive: Bool

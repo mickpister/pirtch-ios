@@ -53,9 +53,9 @@ extension Pirtch.Entity {
                 return false
             }
             let becauseOnOfficialServer =
-                ["mastodon.social", "mastodon.online"].contains(domain)
+                ["pirtch.social", "pirtch.online"].contains(domain)
                 && accountCreationDate < minDateForDonations
-            let becauseTesting = domain == "staging.mastodon.social"
+            let becauseTesting = domain == "staging.pirtch.social"
             return becauseOnOfficialServer || becauseTesting
         }
 
@@ -66,9 +66,9 @@ extension Pirtch.Entity {
             
             #if false
             let becauseOnOfficialServer = [
-                "mastodon.social", "mastodon.online",
+                "pirtch.social", "pirtch.online",
             ].contains(domain)
-            let becauseTesting = domain == "staging.mastodon.social"
+            let becauseTesting = domain == "staging.pirtch.social"
             return becauseOnOfficialServer || becauseTesting
             #endif
         }

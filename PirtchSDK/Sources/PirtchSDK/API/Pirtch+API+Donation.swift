@@ -6,7 +6,7 @@ extension Pirtch.API {
 
     public static var donationsEndpoint: URL {
         URL(
-            string: "https://api.joinmastodon.org/v1/donations/campaigns/active"
+            string: "https://api.joinpirtch.org/v1/donations/campaigns/active"
         )!
     }
 

@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/29
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/relationship/)
+    ///  [Document](https://docs.joinpirtch.org/entities/relationship/)
     public struct Relationship: Codable, Sendable, Equatable, Hashable {
         /// The account ID
         public let id: String

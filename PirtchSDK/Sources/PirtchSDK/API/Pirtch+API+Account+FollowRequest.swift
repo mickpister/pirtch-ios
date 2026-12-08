@@ -36,7 +36,7 @@ extension Pirtch.API.Account {
     /// - Since: 0.0.0
     /// - Version: 3.3.0
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/accounts/follow_requests/)
+    ///   [Document](https://docs.joinpirtch.org/methods/accounts/follow_requests/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -69,7 +69,7 @@ extension Pirtch.API.Account {
     /// - Since: 0.0.0
     /// - Version: 3.3.0
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/accounts/follow_requests/#allow)
+    ///   [Document](https://docs.joinpirtch.org/methods/accounts/follow_requests/#allow)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -102,7 +102,7 @@ extension Pirtch.API.Account {
     /// - Since: 0.0.0
     /// - Version: 3.3.0
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/accounts/follow_requests/#reject)
+    ///   [Document](https://docs.joinpirtch.org/methods/accounts/follow_requests/#reject)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

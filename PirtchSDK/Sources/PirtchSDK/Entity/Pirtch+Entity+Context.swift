@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/28
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/context/)
+    ///  [Document](https://docs.joinpirtch.org/entities/context/)
     public struct Context: Codable, Sendable {
         public let ancestors: [Status]
         public let descendants: [Status]

@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/29
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/notification/)
+    ///  [Document](https://docs.joinpirtch.org/entities/notification/)
     public struct Notification: Codable, Sendable, Identifiable {
         public typealias ID = String
         
@@ -53,7 +53,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2024/12/19
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/methods/grouped_notifications/#NotificationGroup)
+    ///  [Document](https://docs.joinpirtch.org/methods/grouped_notifications/#NotificationGroup)
     public struct NotificationGroup: Codable, Sendable, Identifiable {
         public typealias ID = String
         

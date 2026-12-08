@@ -21,7 +21,7 @@ extension Pirtch.API.Tags {
     /// - Since: 4.0.0
     /// - Version: 4.0.3
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/tags/)
+    ///   [Document](https://docs.joinpirtch.org/methods/tags/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -55,7 +55,7 @@ extension Pirtch.API.Tags {
     /// - Since: 4.0.0
     /// - Version: 4.0.3
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/tags/)
+    ///   [Document](https://docs.joinpirtch.org/methods/tags/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -90,7 +90,7 @@ extension Pirtch.API.Tags {
     /// - Since: 4.0.0
     /// - Version: 4.0.3
     /// # Reference
-    ///   [Document](https://docs.joinmastodon.org/methods/tags/)
+    ///   [Document](https://docs.joinpirtch.org/methods/tags/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

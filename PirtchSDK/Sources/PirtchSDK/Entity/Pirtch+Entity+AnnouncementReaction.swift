@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/28
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/announcementreaction/)
+    ///  [Document](https://docs.joinpirtch.org/entities/announcementreaction/)
     public struct AnnouncementReaction: Codable, Sendable {
         // Base
         public let name: String

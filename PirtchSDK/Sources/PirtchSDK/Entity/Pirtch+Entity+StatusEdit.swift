@@ -11,7 +11,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2022/12/14
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/statusedit/)
+    ///  [Document](https://docs.joinpirtch.org/entities/statusedit/)
     public class StatusEdit: Codable {
         public class Poll: Codable {
             public class Option: Codable, Hashable {

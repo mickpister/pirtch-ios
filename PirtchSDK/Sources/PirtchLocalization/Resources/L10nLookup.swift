@@ -319,7 +319,7 @@ public struct L10nLookup {
                         localized.replaceSubrange(linkRange, with: linkTextStripped)
                         var attrString = AttributedString(localized)
                         if let linkRange = attrString.range(of: linkTextStripped) {
-                            attrString[linkRange].link = URL(string: "https://docs.joinmastodon.org/#fediverse")
+                            attrString[linkRange].link = URL(string: "https://docs.joinpirtch.org/#fediverse")
                             return attrString
                         }
                     }

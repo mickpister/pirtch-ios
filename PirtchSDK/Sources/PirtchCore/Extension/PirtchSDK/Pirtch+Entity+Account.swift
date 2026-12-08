@@ -7,13 +7,13 @@
 
 import Foundation
 import PirtchSDK
-import MastodonMeta
+import PirtchMeta
 
 extension Pirtch.Entity.Account {
-    public var emojiMeta: MastodonContent.Emojis {
+    public var emojiMeta: PirtchContent.Emojis {
         let isAnimated = !UserDefaults.shared.preferredStaticEmoji
 
-        var dict = MastodonContent.Emojis()
+        var dict = PirtchContent.Emojis()
         for emoji in emojis {
             dict[emoji.shortcode] = isAnimated ? emoji.url : emoji.staticURL
         }

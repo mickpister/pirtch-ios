@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/29
     /// # Reference
-    ///  [Document](https://docs.joinmastodon.org/entities/token/)
+    ///  [Document](https://docs.joinpirtch.org/entities/token/)
     public struct Token: Codable {
 
         public let accessToken: String

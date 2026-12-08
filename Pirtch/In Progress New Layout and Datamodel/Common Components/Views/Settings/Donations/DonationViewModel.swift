@@ -82,20 +82,20 @@ typealias DonationSource = Pirtch.Entity.DonationCampaign.DonationSource
             URLQueryItem(
                 name: "success_callback_url", value: successURL.absoluteString),
             /*must be one of
-             https://sponsor.joinmastodon.org/donate/success
-             https://sponsor.staging.joinmastodon.org/donate/success
+             https://sponsor.joinpirtch.org/donate/success
+             https://sponsor.staging.joinpirtch.org/donate/success
              */
             URLQueryItem(
                 name: "cancel_callback_url", value: cancelURL.absoluteString),
             /*must be one of
-             https://sponsor.joinmastodon.org/donate/cancel
-             https://sponsor.staging.joinmastodon.org/donate/cancel
+             https://sponsor.joinpirtch.org/donate/cancel
+             https://sponsor.staging.joinpirtch.org/donate/cancel
              */
             URLQueryItem(
                 name: "failure_callback_url", value: failureURL.absoluteString),
             /*must be one of
-             https://sponsor.joinmastodon.org/donate/failure
-             https://sponsor.staging.joinmastodon.org/donate/failure
+             https://sponsor.joinpirtch.org/donate/failure
+             https://sponsor.staging.joinpirtch.org/donate/failure
              */
         ]
         switch source {

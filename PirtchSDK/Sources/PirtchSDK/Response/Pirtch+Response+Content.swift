@@ -45,7 +45,7 @@ extension Pirtch.Response {
             }()
             
             self.asyncRefreshAvaliable = {
-                guard let string = (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "mastodon-async-refresh") else { return nil }
+                guard let string = (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "pirtch-async-refresh") else { return nil }
                 return AsyncRefreshAvailable(asyncRefreshHeader: string)
             }()
              

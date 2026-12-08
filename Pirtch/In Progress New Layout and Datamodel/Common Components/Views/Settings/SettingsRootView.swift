@@ -340,11 +340,11 @@ extension SettingsRow {
         case .makeDonation:
             return .makeDonation
         case .manageDonations:
-            return .openUrl(URL(string: "https://sponsor.joinmastodon.org/donate/manage"))
+            return .openUrl(URL(string: "https://sponsor.joinpirtch.org/donate/manage"))
         case .manageBetaFeatures:
             return .pushDestination(.betaFeatures)
         case .openFeedback:
-            return .openUrl(URL(string: "https://community.joinmastodon.org/"))
+            return .openUrl(URL(string: "https://community.joinpirtch.org/"))
         }
     }
 }

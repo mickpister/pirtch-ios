@@ -6,8 +6,8 @@
 	<string>development</string>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:mastodon.social</string>
-		<string>applinks:mastodon.online</string>
+		<string>applinks:pirtch.social</string>
+		<string>applinks:pirtch.online</string>
 	</array>
 	<key>com.apple.developer.siri</key>
 	<true/>

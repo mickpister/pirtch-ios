@@ -67,7 +67,7 @@ public struct PirtchAuthentication: Codable, Hashable, UserIdentifier {
             case .fromEndpointV1:
                 version = nil
             case .fromEndpointV2(let instance, _):
-                version = instance.apiVersions?["mastodon"]
+                version = instance.apiVersions?["pirtch"]
             }
             return version
         }

@@ -6,7 +6,7 @@ extension Pirtch.Entity {
     /// Extended description of the server
 
     /// ## Reference:
-    /// [Document](https://docs.joinmastodon.org/entities/ExtendedDescription/)
+    /// [Document](https://docs.joinpirtch.org/entities/ExtendedDescription/)
     public struct ExtendedDescription: Codable {
         public let updatedAt: Date?
         public let content: String
