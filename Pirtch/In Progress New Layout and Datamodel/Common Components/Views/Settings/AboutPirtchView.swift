@@ -25,7 +25,7 @@ struct AboutPirtchView: View {
                 // Contribute to Pirtch
                 NavigationRow(label: L10n.Scene.Settings.AboutPirtch.contributeToPirtch, sublabel: nil)
                     .onTapGesture {
-                        if let url = URL(string: "https://github.com/pirtch/pirtch-ios") {
+                        if let url = URL(string: "https://github.com/mickpister/pirtch-ios") {
                             let result = navigator.openUrl(url, afterDeconflictionDelay: false)
                             result.completeIfNeeded()
                         }

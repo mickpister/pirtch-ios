@@ -86,7 +86,7 @@ extension Pirtch.API {
         return URL(string: "\(URL.httpScheme(domain: domain))://" + domain + "/api/v1_alpha/")!
     }
     
-    static let joinPirtchEndpointURL = URL(string: "https://api.joinpirtch.org/")!
+    static let joinPirtchEndpointURL = URL(string: "https://api.joinmastodon.org/")!
     
     public static func resendEmailURL(domain: String) -> URL {
         return URL(string: "\(URL.httpScheme(domain: domain))://" + domain + "/auth/confirmation/new")!
