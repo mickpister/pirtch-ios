@@ -10,10 +10,10 @@ import Combine
 
 extension Pirtch.API.Onboarding {
     
-    static let serversEndpointURL = Pirtch.API.joinPirtchEndpointURL.appendingPathComponent("servers")
-    static let categoriesEndpointURL = Pirtch.API.joinPirtchEndpointURL.appendingPathComponent("categories")
-    static let languagesEndpointURL = Pirtch.API.joinPirtchEndpointURL.appendingPathComponent("languages")
-    static let defaultServersEndpointURL = Pirtch.API.joinPirtchEndpointURL.appendingPathComponent("default-servers")
+    static var serversEndpointURL: URL { Pirtch.API.joinPirtchEndpointURL.appendingPathComponent("servers") }
+    static var categoriesEndpointURL: URL { Pirtch.API.joinPirtchEndpointURL.appendingPathComponent("categories") }
+    static var languagesEndpointURL: URL { Pirtch.API.joinPirtchEndpointURL.appendingPathComponent("languages") }
+    static var defaultServersEndpointURL: URL { Pirtch.API.joinPirtchEndpointURL.appendingPathComponent("default-servers") }
  
     /// Fetch server list
     ///

@@ -319,7 +319,12 @@ public struct L10nLookup {
                         localized.replaceSubrange(linkRange, with: linkTextStripped)
                         var attrString = AttributedString(localized)
                         if let linkRange = attrString.range(of: linkTextStripped) {
-                            attrString[linkRange].link = URL(string: "https://docs.joinpirtch.org/#fediverse")
+                            // PirtchHelpURL (Endpoints.xcconfig); no link while it is empty or the localhost placeholder
+                            let help = (Bundle.main.object(forInfoDictionaryKey: "PirtchHelpURL") as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                            if let base = URL(string: help), let host = base.host?.lowercased(), !host.isEmpty,
+                               !(["localhost", "::1", "0.0.0.0"].contains(host) || host.hasSuffix(".localhost") || host.hasPrefix("127.")) {
+                                attrString[linkRange].link = URL(string: base.absoluteString + "#fediverse")
+                            }
                             return attrString
                         }
                     }

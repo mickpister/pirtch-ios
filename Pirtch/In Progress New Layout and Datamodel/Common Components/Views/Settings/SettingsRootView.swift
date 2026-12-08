@@ -122,7 +122,8 @@ struct SettingsRootView: View {
     var settingsGroups: [SettingsGroup] {
         let all: [SettingsGroup] = [ .basic, .server, .donations, .betaFeatures, .feedback ].filter { group in
             switch group {
-            case .basic, .server, .feedback: return true
+            case .basic, .server: return true
+            case .feedback: return ExternalEndpoints.isEnabled(ExternalEndpoints.communityURLString)
             case .donations: return Pirtch.Entity.DonationCampaign.isEligibleForDonationsSettingsSection(domain: domain)
             case .betaFeatures:
                 return UserDefaults.isDebugOrTestflightOrSimulator
@@ -345,7 +346,7 @@ extension SettingsRow {
         case .manageBetaFeatures:
             return .pushDestination(.betaFeatures)
         case .openFeedback:
-            return .openUrl(URL(string: "https://community.joinpirtch.org/"))
+            return .openUrl(ExternalEndpoints.enabledURL(ExternalEndpoints.communityURLString))
         }
     }
 }

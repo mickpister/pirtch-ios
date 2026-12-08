@@ -8,6 +8,7 @@
 import Foundation
 import Combine
 import PirtchSDK
+import PirtchCommon
 
 extension APIService {
     
@@ -17,7 +18,10 @@ extension APIService {
     private static let clientName = "Pirtch for iOS"
     #endif
 
-    private static let appWebsite = "https://app.joinpirtch.org/ios"
+    /// Website sent when registering the OAuth app; omitted while `PirtchAppWebsiteURL` is the localhost placeholder.
+    private static var appWebsite: String? {
+        ExternalEndpoints.enabledURL(ExternalEndpoints.appWebsiteURLString)?.absoluteString
+    }
     
     public func createApplication(domain: String) async throws -> Pirtch.Entity.Application {
         let query = Pirtch.API.App.CreateQuery(

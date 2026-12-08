@@ -9,6 +9,7 @@ import UIKit
 import SwiftUI
 import PirtchCore
 import PirtchSDK
+import PirtchCommon
 import PirtchLocalization
 import PirtchAsset
 import Combine
@@ -19,10 +20,15 @@ enum PolicyRow {
     case serverPrivacy(domain: String)
     case serverTermsOfService(domain: String, confirmedReachable: Bool)
 
+    /// The app privacy row, shown only when `PirtchPrivacyPolicyURL` is configured.
+    static var appPrivacyRows: [PolicyRow] {
+        ExternalEndpoints.isEnabled(ExternalEndpoints.privacyPolicyURLString) ? [.iosAppPrivacy] : []
+    }
+
     var url: URL? {
         switch self {
         case .iosAppPrivacy:
-            return URL(string: "https://joinpirtch.org/ios/privacy")
+            return ExternalEndpoints.enabledURL(ExternalEndpoints.privacyPolicyURLString)
         case .serverPrivacy(let domain):
             return URL(string: "https://\(domain)/privacy-policy")
         case .serverTermsOfService(let domain, _):

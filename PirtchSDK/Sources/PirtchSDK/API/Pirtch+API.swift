@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import PirtchCommon
 import enum NIOHTTP1.HTTPResponseStatus
 
 extension Pirtch.API {
@@ -86,7 +87,7 @@ extension Pirtch.API {
         return URL(string: "\(URL.httpScheme(domain: domain))://" + domain + "/api/v1_alpha/")!
     }
     
-    static let joinPirtchEndpointURL = URL(string: "https://api.joinmastodon.org/")!
+    static var joinPirtchEndpointURL: URL { ExternalEndpoints.serverDirectoryURL }
     
     public static func resendEmailURL(domain: String) -> URL {
         return URL(string: "\(URL.httpScheme(domain: domain))://" + domain + "/auth/confirmation/new")!

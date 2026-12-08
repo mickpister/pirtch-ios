@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import PirtchCommon
 
 extension Pirtch.Entity {
     
@@ -57,8 +58,10 @@ extension Pirtch.Entity {
             return lhs.domain.caseInsensitiveCompare(rhs.domain) == .orderedSame
         }
         
-        public static var pirtchDotSocial: Server {
-            return Server(domain: "pirtch.social", instance: Instance(domain: "pirtch.social"))
+        /// The server suggested during onboarding (`PirtchDefaultServer`), or `nil` while it is the localhost placeholder.
+        public static var configuredDefault: Server? {
+            guard let domain = ExternalEndpoints.defaultServerDomain else { return nil }
+            return Server(domain: domain, instance: Instance(domain: domain))
         }
     }
 }

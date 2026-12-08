@@ -36,10 +36,10 @@ final class WelcomeViewModel {
                     if let defaultServers = self?.defaultServers, defaultServers.isEmpty == false {
                         self?.randomDefaultServer = self?.pickRandomDefaultServer()
                     } else {
-                        self?.randomDefaultServer = Pirtch.Entity.Server.pirtchDotSocial
+                        self?.randomDefaultServer = Pirtch.Entity.Server.configuredDefault
                     }
                 case .failure(_):
-                    self?.randomDefaultServer = Pirtch.Entity.Server.pirtchDotSocial
+                    self?.randomDefaultServer = Pirtch.Entity.Server.configuredDefault
                 }
 
                 completion?()

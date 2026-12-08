@@ -66,13 +66,25 @@
 			</dict>
 		</dict>
 	</dict>
-	<!-- Configurable external endpoints (default http://localhost; empty disables the feature) -->
+	<!-- Configurable external endpoints, set in Endpoints.xcconfig (localhost or empty disables the feature) -->
 	<key>PirtchDonationCampaignsAPIURL</key>
-	<string>http://localhost</string>
+	<string>$(PIRTCH_DONATION_CAMPAIGNS_API_URL)</string>
 	<key>PirtchDonationSponsorURL</key>
-	<string>http://localhost</string>
+	<string>$(PIRTCH_DONATION_SPONSOR_URL)</string>
 	<key>PirtchPushRelayURL</key>
-	<string>http://localhost</string>
+	<string>$(PIRTCH_PUSH_RELAY_URL)</string>
+	<key>PirtchAppWebsiteURL</key>
+	<string>$(PIRTCH_APP_WEBSITE_URL)</string>
+	<key>PirtchPrivacyPolicyURL</key>
+	<string>$(PIRTCH_PRIVACY_POLICY_URL)</string>
+	<key>PirtchCommunityURL</key>
+	<string>$(PIRTCH_COMMUNITY_URL)</string>
+	<key>PirtchHelpURL</key>
+	<string>$(PIRTCH_HELP_URL)</string>
+	<key>PirtchDefaultServer</key>
+	<string>$(PIRTCH_DEFAULT_SERVER)</string>
+	<key>ExtServerDirectoryURL</key>
+	<string>$(EXT_SERVER_DIRECTORY_URL)</string>
 	<key>NSUserActivityTypes</key>
 	<array>
 		<string>FollowersCountIntent</string>

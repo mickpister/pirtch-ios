@@ -31,6 +31,23 @@ Note that user interface changes for our official apps are carried out through a
 - Read the [setup guide](./Documentation/Setup.md)
 - [App Store Deployment](./Documentation/Deployment.md)
 
+## Configuring endpoints
+
+All addresses the app calls are listed in one file, [`Endpoints.xcconfig`](./Endpoints.xcconfig). It is included by `AppVersion.xcconfig` and its values reach the app through `Info.plist` (read by `ExternalEndpoints`).
+
+- `PIRTCH_*` keys (donation campaign API, sponsor site, push relay, OAuth app website, privacy policy, community, help, default onboarding server) default to `localhost`. While a key points at localhost the matching feature is hidden or skipped, so the app works without them.
+- `EXT_*` keys are live third-party services (the server directory `api.joinmastodon.org`) and keep their real values.
+
+Set your own IP or URL, then let the script check it (DNS, TCP and HTTP; warnings only):
+
+```sh
+make configure-endpoints PIRTCH_DEFAULT_SERVER=pirtch.example PIRTCH_HELP_URL=https://docs.pirtch.example
+make configure-endpoints INTERACTIVE=1   # prompt for every key
+make check-endpoints                     # check only
+```
+
+Write plain URLs on the command line; the script stores them in the `https:/$()/host` form Xcode needs.
+
 ## Acknowledgments
 
 Thanks to [these open-source projects](./Documentation/Acknowledgments.md).
