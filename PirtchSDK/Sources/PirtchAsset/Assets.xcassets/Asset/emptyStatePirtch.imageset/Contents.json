@@ -1,22 +1,22 @@
 {
-  "images" : [
+  "images": [
     {
-      "filename" : "976202c499f1be99401df74e57a92839c1f2b586.png",
-      "idiom" : "universal"
+      "filename": "emptyState-light.png",
+      "idiom": "universal"
     },
     {
-      "appearances" : [
+      "filename": "emptyState-dark.png",
+      "idiom": "universal",
+      "appearances": [
         {
-          "appearance" : "luminosity",
-          "value" : "dark"
+          "appearance": "luminosity",
+          "value": "dark"
         }
-      ],
-      "filename" : "empty state - dark.svg",
-      "idiom" : "universal"
+      ]
     }
   ],
-  "info" : {
-    "author" : "xcode",
-    "version" : 1
+  "info": {
+    "author": "xcode",
+    "version": 1
   }
 }
