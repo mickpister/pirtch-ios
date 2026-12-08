@@ -3,9 +3,9 @@
 import WidgetKit
 import SwiftUI
 import Intents
-import MastodonSDK
-import MastodonCore
-import MastodonLocalization
+import PirtchSDK
+import PirtchCore
+import PirtchLocalization
 
 struct MultiFollowersCountWidgetProvider: IntentTimelineProvider {
     func placeholder(in context: Context) -> MultiFollowersCountEntry {
@@ -34,10 +34,10 @@ struct MultiFollowersCountEntry: TimelineEntry {
             accounts: [
                 MultiFollowersEntryAccount(
                     followersCount: 99_900,
-                    displayNameWithFallback: "Mastodon",
-                    acct: "mastodon",
+                    displayNameWithFallback: "Pirtch",
+                    acct: "pirtch",
                     avatarImage: UIImage(named: "missingAvatar")!,
-                    domain: "mastodon"
+                    domain: "pirtch"
                 )
             ],
             configuration: MultiFollowersCountIntent()
@@ -108,7 +108,7 @@ private extension MultiFollowersCountWidgetProvider {
                 let imageData = try await URLSession.shared.data(from: resultingAccount.avatarImageURLWithFallback(domain: authBox.domain)).0
                 
                 accounts.append(MultiFollowersEntryAccount.from(
-                    mastodonAccount: resultingAccount,
+                    pirtchAccount: resultingAccount,
                     domain: authBox.domain,
                     avatarImage: UIImage(data: imageData) ?? UIImage(named: "missingAvatar")!
                 ))
@@ -152,11 +152,11 @@ struct MultiFollowersEntryAccount: MultiFollowersEntryAccountable {
     let avatarImage: UIImage
     let domain: String
     
-    static func from(mastodonAccount: Mastodon.Entity.Account, domain: String, avatarImage: UIImage) -> Self {
+    static func from(pirtchAccount: Pirtch.Entity.Account, domain: String, avatarImage: UIImage) -> Self {
         MultiFollowersEntryAccount(
-            followersCount: mastodonAccount.followersCount,
-            displayNameWithFallback: mastodonAccount.displayNameWithFallback,
-            acct: mastodonAccount.acct,
+            followersCount: pirtchAccount.followersCount,
+            displayNameWithFallback: pirtchAccount.displayNameWithFallback,
+            acct: pirtchAccount.acct,
             avatarImage: avatarImage,
             domain: domain
         )

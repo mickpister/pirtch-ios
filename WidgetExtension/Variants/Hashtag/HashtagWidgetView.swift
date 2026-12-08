@@ -3,7 +3,7 @@
 import SwiftUI
 import MetaTextKit
 import MastodonMeta
-import MastodonLocalization
+import PirtchLocalization
 
 struct HashtagWidgetView: View {
 

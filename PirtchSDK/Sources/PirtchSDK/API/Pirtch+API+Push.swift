@@ -1,0 +1,252 @@
+//
+//  File.swift
+//  
+//
+//  Created by ihugo on 2021/4/9.
+//
+
+import Foundation
+import Combine
+
+extension Pirtch.API.Subscriptions {
+    
+    static func pushEndpointURL(domain: String) -> URL {
+        return Pirtch.API.endpointURL(domain: domain).appendingPathComponent("push/subscription")
+    }
+ 
+    /// Get current subscription
+    ///
+    /// Using this endpoint to get current subscription
+    ///
+    /// - Since: 2.4.0
+    /// - Version: 3.3.0
+    /// # Last Update
+    ///   2021/4/25
+    /// # Reference
+    ///   [Document](https://docs.joinmastodon.org/methods/notifications/push/)
+    /// - Parameters:
+    ///   - session: `URLSession`
+    ///   - domain: Pirtch instance domain. e.g. "example.com"
+    ///   - authorization: User token. Could be nil if status is public
+    /// - Returns: `AnyPublisher` contains `Subscription` nested in the response
+    public static func subscription(
+        session: URLSession,
+        domain: String,
+        authorization: Pirtch.API.OAuth.Authorization
+    ) -> AnyPublisher<Pirtch.Response.Content<Pirtch.Entity.Subscription>, Error>  {
+        let request = Pirtch.API.get(
+            url: pushEndpointURL(domain: domain),
+            query: nil,
+            authorization: authorization
+        )
+        RateLimitViewModel.shared.didMakeRequest("get current subscription")
+        return session.dataTaskPublisher(for: request)
+            .tryMap { data, response in
+                let value = try Pirtch.API.decode(type: Pirtch.Entity.Subscription.self, from: data, response: response)
+                return Pirtch.Response.Content(value: value, response: response)
+            }
+            .eraseToAnyPublisher()
+    }
+    
+    /// Subscribe to push notifications
+    ///
+    /// Add a Web Push API subscription to receive notifications. Each access token can have one push subscription. If you create a new subscription, the old subscription is deleted.
+    ///
+    /// - Since: 2.4.0
+    /// - Version: 3.3.0
+    /// # Last Update
+    ///   2021/4/25
+    /// # Reference
+    ///   [Document](https://docs.joinmastodon.org/methods/notifications/push/)
+    /// - Parameters:
+    ///   - session: `URLSession`
+    ///   - domain: Pirtch instance domain. e.g. "example.com"
+    ///   - authorization: User token. Could be nil if status is public
+    /// - Returns: `Subscription`
+    public static func createSubscription(
+        session: URLSession,
+        domain: String,
+        authorization: Pirtch.API.OAuth.Authorization,
+        query: CreateSubscriptionQuery
+    ) async throws -> Pirtch.Response.Content<Pirtch.Entity.Subscription> {
+        let request = Pirtch.API.post(
+            url: pushEndpointURL(domain: domain),
+            query: query,
+            authorization: authorization
+        )
+        RateLimitViewModel.shared.didMakeRequest("create push notification subscription")
+        let (data, response) = try await session.data(for: request)
+        let value = try Pirtch.API.decode(type: Pirtch.Entity.Subscription.self, from: data, response: response)
+        return Pirtch.Response.Content(value: value, response: response)
+    }
+    
+    /// Change types of notifications
+    ///
+    /// Updates the current push subscription. Only the data part can be updated. To change fundamentals, a new subscription must be created instead.
+    ///
+    /// - Since: 2.4.0
+    /// - Version: 3.3.0
+    /// # Last Update
+    ///   2021/4/25
+    /// # Reference
+    ///   [Document](https://docs.joinmastodon.org/methods/notifications/push/)
+    /// - Parameters:
+    ///   - session: `URLSession`
+    ///   - domain: Pirtch instance domain. e.g. "example.com"
+    ///   - authorization: User token. Could be nil if status is public
+    /// - Returns: `AnyPublisher` contains `Subscription` nested in the response
+    public static func updateSubscription(
+        session: URLSession,
+        domain: String,
+        authorization: Pirtch.API.OAuth.Authorization,
+        query: UpdateSubscriptionQuery
+    ) -> AnyPublisher<Pirtch.Response.Content<Pirtch.Entity.Subscription>, Error>  {
+        let request = Pirtch.API.put(
+            url: pushEndpointURL(domain: domain),
+            query: query,
+            authorization: authorization
+        )
+        RateLimitViewModel.shared.didMakeRequest("update current subscription")
+        return session.dataTaskPublisher(for: request)
+            .tryMap { data, response in
+                let value = try Pirtch.API.decode(type: Pirtch.Entity.Subscription.self, from: data, response: response)
+                return Pirtch.Response.Content(value: value, response: response)
+            }
+            .eraseToAnyPublisher()
+    }
+    
+    /// Remove current subscription
+    ///
+    /// Removes the current Web Push API subscription.
+    ///
+    /// - Since: 2.4.0
+    /// - Version: 3.3.0
+    /// # Last Update
+    ///   2021/4/26
+    /// # Reference
+    ///   [Document](https://docs.joinmastodon.org/methods/notifications/push/)
+    /// - Parameters:
+    ///   - session: `URLSession`
+    ///   - domain: Pirtch instance domain. e.g. "example.com"
+    ///   - authorization: User token. Could be nil if status is public
+    /// - Returns: `AnyPublisher` contains `Subscription` nested in the response
+    public static func removeSubscription(
+        session: URLSession,
+        domain: String,
+        authorization: Pirtch.API.OAuth.Authorization
+    ) -> AnyPublisher<Pirtch.Response.Content<Pirtch.Entity.EmptySubscription>, Error> {
+        let request = Pirtch.API.delete(
+            url: pushEndpointURL(domain: domain),
+            query: nil,
+            authorization: authorization
+        )
+        RateLimitViewModel.shared.didMakeRequest("remove subscription")
+        return session.dataTaskPublisher(for: request)
+            .tryMap { data, response in
+                let value = try Pirtch.API.decode(type: Pirtch.Entity.EmptySubscription.self, from: data, response: response)
+                return Pirtch.Response.Content(value: value, response: response)
+            }
+            .eraseToAnyPublisher()
+    }
+}
+
+extension Pirtch.API.Subscriptions {
+    
+    public typealias Policy = QueryData.Policy
+    
+    public struct QuerySubscription: Codable {
+        let endpoint: String
+        let keys: Keys
+        let standard: Bool // if true, requests the standard aes128gcm web push, if available. if false, requests the aesgcm draft.
+        
+        public init(
+            endpoint: String,
+            keys: Keys,
+            standard: Bool
+        ) {
+            self.endpoint = endpoint
+            self.keys = keys
+            self.standard = standard
+        }
+        
+        public struct Keys: Codable {
+            let p256dh: String
+            let auth: String
+            
+            public init(p256dh: Data, auth: Data) {
+                self.p256dh = p256dh.base64UrlEncodedString()
+                self.auth = auth.base64UrlEncodedString()
+            }
+        }
+    }
+    
+    public struct QueryData: Codable {
+        let policy: Policy?
+        let alerts: Alerts
+        
+        public init(
+            policy: Policy?,
+            alerts: Pirtch.API.Subscriptions.QueryData.Alerts
+        ) {
+            self.policy = policy
+            self.alerts = alerts
+        }
+        
+        public typealias Alerts = Pirtch.Entity.Subscription.Alerts
+        
+        public enum Policy: RawRepresentable, Codable {
+            case all
+            case followed
+            case follower
+            case noone
+            
+            case _other(String)
+            
+            public init?(rawValue: String) {
+                switch rawValue {
+                case "all":             self = .all
+                case "followed":        self = .followed
+                case "follower":        self = .follower
+                case "none":            self = .noone
+
+                default:                self = ._other(rawValue)
+                }
+            }
+            
+            public var rawValue: String {
+                switch self {
+                case .all:                      return "all"
+                case .followed:                 return "followed"
+                case .follower:                 return "follower"
+                case .noone:                     return "none"
+                case ._other(let value):        return value
+                }
+            }
+        }
+    }
+    
+    
+    public struct CreateSubscriptionQuery: Codable, PostQuery {
+        let subscription: QuerySubscription
+        let data: QueryData
+
+        public init(
+            subscription: Pirtch.API.Subscriptions.QuerySubscription,
+            data: Pirtch.API.Subscriptions.QueryData
+        ) {
+            self.subscription = subscription
+            self.data = data
+        }
+    }
+    
+    public struct UpdateSubscriptionQuery: Codable, PutQuery {
+        
+        let data: QueryData
+                
+        public init(data: Pirtch.API.Subscriptions.QueryData) {
+            self.data = data
+        }
+        
+        var queryItems: [URLQueryItem]? { nil }
+    }
+}

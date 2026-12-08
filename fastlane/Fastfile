@@ -2,18 +2,18 @@ opt_out_usage
 default_platform(:ios)
 ENV["FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT"] = "120"
 
-$appName = "Mastodon"
+$appName = "Pirtch"
 
 platform :ios do
   before_all do |lane|
-    $bundle_id = "org.joinmastodon.app"
+    $bundle_id = "org.joinpirtch.app"
     $all_bundle_ids = [
       $bundle_id,
-      "org.joinmastodon.app.MastodonIntent", 
-      "org.joinmastodon.app.NotificationService", 
-      "org.joinmastodon.app.ShareActionExtension",
-      "org.joinmastodon.app.OpenInActionExtension",
-      "org.joinmastodon.app.WidgetExtension"
+      "org.joinpirtch.app.PirtchIntent", 
+      "org.joinpirtch.app.NotificationService", 
+      "org.joinpirtch.app.ShareActionExtension",
+      "org.joinpirtch.app.OpenInActionExtension",
+      "org.joinpirtch.app.WidgetExtension"
     ]
 
     lanes_for_building = [:deploy_appstore]
@@ -61,11 +61,11 @@ platform :ios do
 
   lane :build_tests do
     destination = "platform=iOS Simulator,name=iPhone 18 Pro"
-    # Mastodon iOS Tests
+    # Pirtch iOS Tests
     scan(
       build_for_testing: true,
       destination: destination,
-      scheme: "Mastodon"
+      scheme: "Pirtch"
     )
   end
 

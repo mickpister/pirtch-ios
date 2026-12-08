@@ -5,9 +5,9 @@ on:
     branches:
       - "develop"
     paths:
-      - MastodonSDK/Sources/MastodonLocalization/Resources/*.xcstrings
-      - MastodonIntent/en.lproj/Intents.strings
-      - MastodonIntent/en.lproj/Intents.stringsdict
+      - PirtchSDK/Sources/PirtchLocalization/Resources/*.xcstrings
+      - PirtchIntent/en.lproj/Intents.strings
+      - PirtchIntent/en.lproj/Intents.stringsdict
   workflow_dispatch:
 
 permissions:

@@ -3,9 +3,9 @@
 import WidgetKit
 import SwiftUI
 import Intents
-import MastodonSDK
-import MastodonLocalization
-import MastodonCore
+import PirtchSDK
+import PirtchLocalization
+import PirtchCore
 
 struct LatestFollowersWidgetProvider: IntentTimelineProvider {
     func placeholder(in context: Context) -> LatestFollowersEntry {
@@ -33,18 +33,18 @@ struct LatestFollowersEntry: TimelineEntry {
             date: .now,
             accounts: [
                 LatestFollowersEntryAccount(
-                    note: "Just another Mastodon user",
-                    displayNameWithFallback: "Mastodon",
-                    acct: "mastodon",
+                    note: "Just another Pirtch user",
+                    displayNameWithFallback: "Pirtch",
+                    acct: "pirtch",
                     avatarImage: UIImage(named: "missingAvatar")!,
-                    domain: "mastodon"
+                    domain: "pirtch"
                 ),
                 LatestFollowersEntryAccount(
-                    note: "Yet another Mastodon user",
-                    displayNameWithFallback: "Mastodon",
-                    acct: "mastodon",
+                    note: "Yet another Pirtch user",
+                    displayNameWithFallback: "Pirtch",
+                    acct: "pirtch",
                     avatarImage: UIImage(named: "missingAvatar")!,
-                    domain: "mastodon"
+                    domain: "pirtch"
                 )
             ],
             configuration: LatestFollowersIntent()
@@ -136,11 +136,11 @@ struct LatestFollowersEntryAccount: LatestFollowersEntryAccountable {
     let avatarImage: UIImage
     let domain: String
     
-    static func from(mastodonAccount: Mastodon.Entity.Account, domain: String, avatarImage: UIImage) -> Self {
+    static func from(pirtchAccount: Pirtch.Entity.Account, domain: String, avatarImage: UIImage) -> Self {
         LatestFollowersEntryAccount(
-            note: mastodonAccount.header,
-            displayNameWithFallback: mastodonAccount.displayNameWithFallback,
-            acct: mastodonAccount.acct,
+            note: pirtchAccount.header,
+            displayNameWithFallback: pirtchAccount.displayNameWithFallback,
+            acct: pirtchAccount.acct,
             avatarImage: avatarImage,
             domain: domain
         )

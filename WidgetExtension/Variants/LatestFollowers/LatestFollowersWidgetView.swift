@@ -2,10 +2,10 @@
 
 import SwiftUI
 import WidgetKit
-import MastodonSDK
-import MastodonAsset
-import MastodonUI
-import MastodonLocalization
+import PirtchSDK
+import PirtchAsset
+import PirtchUI
+import PirtchLocalization
 
 struct LatestFollowersWidgetView: View {
     private let dateFormatter: DateFormatter = {

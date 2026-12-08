@@ -2,9 +2,9 @@
 
 import WidgetKit
 import SwiftUI
-import MastodonSDK
-import MastodonLocalization
-import MastodonCore
+import PirtchSDK
+import PirtchLocalization
+import PirtchCore
 
 struct HashtagWidgetProvider: IntentTimelineProvider {
     func placeholder(in context: Context) -> HashtagWidgetTimelineEntry {
@@ -53,7 +53,7 @@ extension HashtagWidgetProvider {
                             .hashtagTimeline(limit: 40, hashtag: desiredHashtag, authenticationBox: authBox)
                             .value
                         
-                        let filteredStatuses: [Mastodon.Entity.Status]
+                        let filteredStatuses: [Pirtch.Entity.Status]
                         if configuration.ignoreContentWarnings?.boolValue == true {
                             filteredStatuses = mostRecentStatuses
                         } else {
@@ -132,10 +132,10 @@ struct HashtagWidgetTimelineEntry: TimelineEntry {
             hashtag: HashtagEntry(
                 accountName: "Unconfigured",
                 account: "@unconfigured@mastodon.social",
-                content: "Caturday is the best day of the week #CatsOfMastodon",
+                content: "Caturday is the best day of the week #CatsOfPirtch",
                 reblogCount: 14,
                 favoriteCount: 13,
-                hashtag: "#CatsOfMastodon",
+                hashtag: "#CatsOfPirtch",
                 timestamp: .now.addingTimeInterval(-3600 * 18)
             )
         )

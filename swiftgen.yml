@@ -1,16 +1,16 @@
 xcassets:
-  inputs: MastodonSDK/Sources/MastodonAsset/Assets.xcassets
+  inputs: PirtchSDK/Sources/PirtchAsset/Assets.xcassets
   outputs:
     templateName: swift5
-    output: MastodonSDK/Sources/MastodonAsset/Generated/Assets.swift
+    output: PirtchSDK/Sources/PirtchAsset/Generated/Assets.swift
     params:
         bundle: Bundle.module
         publicAccess: true
 fonts:
-  inputs: MastodonSDK/Sources/MastodonAsset/Font
+  inputs: PirtchSDK/Sources/PirtchAsset/Font
   outputs:
     templateName: swift5
-    output: MastodonSDK/Sources/MastodonAsset/Generated/Fonts.swift
+    output: PirtchSDK/Sources/PirtchAsset/Generated/Fonts.swift
     params:
         bundle: Bundle.module
         publicAccess: true

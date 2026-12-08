@@ -11,7 +11,7 @@ function finish() {
 trap finish EXIT
 
 SDK="${SDK:-iphoneos}"
-SCHEME="${SCHEME:-Mastodon}"
+SCHEME="${SCHEME:-Pirtch}"
 CONFIGURATION=${CONFIGURATION:-Release}
 
 BUILD_DIR=${BUILD_DIR:-.build}
