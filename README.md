@@ -1,4 +1,6 @@
-# Mastodon for iOS
+# Pirtch for iOS
+
+> Pirtch is a fork of the official [Mastodon for iOS](https://github.com/mastodon/mastodon-ios) app (GPL-3). Upstream copyright and license notices are retained.
 
 [![CI](https://github.com/mastodon/mastodon-ios/actions/workflows/build-only.yml/badge.svg)](https://github.com/mastodon/mastodon-ios/actions/workflows/build-only.yml) [![Crowdin](https://badges.crowdin.net/mastodon-for-ios/localized.svg)](https://crowdin.com/project/mastodon-for-ios)
 
@@ -6,19 +8,19 @@
 
 ## Introduction
 
-This is the repository for the official iOS app for Mastodon.
+This is the repository for the official iOS app for Pirtch.
 
 You can install the app from the App Store. You can build the app from source and file bug reports here.
 
-Please note that this app is intended to be used with Mastodon servers. Our team does not have bandwidth to ensure compatibility with other server software, which means that unsolicited pull requests focused on that goal will most likely be closed.
+Please note that this app is intended to be used with Pirtch servers. Our team does not have bandwidth to ensure compatibility with other server software, which means that unsolicited pull requests focused on that goal will most likely be closed.
 
 Read this blog post for this app to learn more.
 
-> [Developing an official iOS app for Mastodon](https://blog.joinmastodon.org/2021/02/developing-an-official-ios-app-for-mastodon/)
+> [Developing an official iOS app for Pirtch](https://blog.joinmastodon.org/2021/02/developing-an-official-ios-app-for-mastodon/)
 
 ## Contributing
 
-First, please read the Mastodon project [Contributing guide](https://github.com/mastodon/.github/blob/main/CONTRIBUTING.md).
+First, please read the Pirtch project [Contributing guide](https://github.com/mastodon/.github/blob/main/CONTRIBUTING.md).
 
 Note that user interface changes for our official apps are carried out through a design process that involves core team review - most changes of this kind will not be accepted as community contributions; if they are accepted, they will take time to go through this review.
 
@@ -37,4 +39,4 @@ Thanks to [these open-source projects](./Documentation/Acknowledgments.md).
 
 This project is released under the [GPL-3 License](./LICENSE). It is also dual-licensed to Apple for the purposes of publishing the app on the App Store. For this reason, any contributors are required to sign a Contributor License Agreement.
 
-The Mastodon name and logo are trademarks. If you intend to redistribute a modified version of this app, use a unique name and icon for your app that does not mistakenly imply any official connection with or endorsement by the Mastodon non-profit organisation.
+Upstream notice: the Mastodon name and logo are trademarks. If you intend to redistribute a modified version of this app, use a unique name and icon for your app that does not mistakenly imply any official connection with or endorsement by the Mastodon non-profit organisation.

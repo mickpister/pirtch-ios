@@ -1,3 +1,3 @@
-# MastodonSDK
+# PirtchSDK
 
 A description of this package.
