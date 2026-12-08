@@ -1,21 +1,9 @@
 # Deployment
 
-## Your Device
+Pirtch iOS is distributed without an Apple developer certificate, the App Store or any signing secrets.
 
-### As a Pirtch Collaborator WITH access to the Pirtch Apple Developer Program
+CI (`.github/workflows/build-only.yml`) builds the app with `CODE_SIGNING_ALLOWED=NO` and uploads an unsigned
+`Pirtch-unsigned.ipa` as a workflow artifact. Install it by sideloading (for example AltStore, Sideloadly or
+TrollStore) or host it with a third-party distribution service.
 
-To ensure you're able to build the App for your Device please create a `fastlane/devices.txt` and add your device's UDID.
-You may use `fastlane/devices.text.example` as a starting point. Please note that fastlane expects you to use tabs in this file.
-
-After adding your device please run `bundle exec fastlane ios register_devices` to add your device(s) to the Apple Develper Account.
-Then run `bundle exec fastlane ios update_certificates` to re-generate the Codesigning Provisioning Profiles.
-
-You should now be able to run the App using Xcode on your Device.
-
-### As a Pirtch Contributor WITHOUT access to the Pirtch Apple Developer Program
-
-To run the App on your Device you'll need to take care of Codesigning yourself by adjusting the App's Codesigning Settings in Xcode to your needs.
-
-## App Store
-
-We're using [Fastlane](https://fastlane.tools) to deploy the App to App Store Connect. Please see the [Fastlane README](../fastlane/README.md) on the available commands.
+To run on your own device from Xcode, adjust the signing settings in Xcode to your own team.

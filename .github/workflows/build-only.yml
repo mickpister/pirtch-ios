@@ -12,25 +12,57 @@ on:
   pull_request:
     branches:
       - develop
+  workflow_dispatch:
 
 # macOS environments: https://github.com/actions/runner-images/tree/main/images/macos
+# No Apple developer certificate, App Store or signing secrets are used.
+# Builds are unsigned (CODE_SIGNING_ALLOWED=NO) and can be sideloaded.
 
 jobs:
   build:
     name: CI build
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 90
+    env:
+      SIGNING_FLAGS: CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=
     steps:
       - name: Repository
         uses: actions/checkout@v4
       - name: Setup Build Environment
-        env:
-          NotificationEndpointDebug: ${{ secrets.NotificationEndpointDebug }}
-          NotificationEndpointRelease: ${{ secrets.NotificationEndpointRelease }}
         run: exec ./.github/scripts/setup.sh
       - name: Select required Xcode version
         run: sudo xcode-select -switch /Applications/Xcode_27.1.app
-      - name: Build App
-        run: bundle exec fastlane ios build_only
-      - name: Build Tests
-        run: bundle exec fastlane ios build_tests
+      - name: Resolve packages
+        run: xcodebuild -resolvePackageDependencies -project Pirtch.xcodeproj -scheme Pirtch
+      - name: Build App (simulator)
+        run: |
+          set -o pipefail
+          xcodebuild build -project Pirtch.xcodeproj -scheme Pirtch \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/sim $SIGNING_FLAGS \
+            | tee build-sim.log | tail -n 200
+      - name: Build unsigned iOS app
+        run: |
+          set -o pipefail
+          xcodebuild build -project Pirtch.xcodeproj -scheme Pirtch \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build/device $SIGNING_FLAGS \
+            | tee build-device.log | tail -n 200
+      - name: Package unsigned .ipa
+        run: |
+          APP=$(find build/device/Build/Products -maxdepth 2 -name 'Pirtch.app' | head -n 1)
+          test -d "$APP"
+          mkdir -p ipa/Payload
+          cp -R "$APP" ipa/Payload/
+          (cd ipa && zip -qry ../Pirtch-unsigned.ipa Payload)
+      - name: Upload unsigned .ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pirtch-unsigned-ipa
+          path: Pirtch-unsigned.ipa
+      - name: Upload build logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: build-*.log

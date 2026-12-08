@@ -6,7 +6,7 @@ import PirtchLocalization
 import PirtchSDK
 import PirtchCore
 import MetaTextKit
-import MastodonMeta
+import PirtchMeta
 import SDWebImageSwiftUI
 import PirtchAsset
 import Combine
@@ -236,11 +236,11 @@ extension MetaTextInputFieldViewModel: MetaTextDelegate {
             self.stringContent = textInput
         }
         
-        let content = MastodonContent(
+        let content = PirtchContent(
             content: textInput,
             emojis: [:]
         )
-        let metaContent = MastodonMetaContent.convert(text: content)
+        let metaContent = PirtchMetaContent.convert(text: content)
         return metaContent
     }
 }

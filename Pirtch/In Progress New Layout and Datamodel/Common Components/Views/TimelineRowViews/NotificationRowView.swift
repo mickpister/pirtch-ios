@@ -3,7 +3,7 @@ import Combine
 import PirtchAsset
 import PirtchCore
 import PirtchLocalization
-import MastodonMeta
+import PirtchMeta
 import PirtchSDK
 import PirtchUI
 import MetaTextKit
@@ -14,7 +14,7 @@ fileprivate let stackedAvatarSize = AvatarSize.small
 
 enum AuthorName {
     case me
-    case other(named: String, emojis: [MastodonContent.Shortcode : String ])
+    case other(named: String, emojis: [PirtchContent.Shortcode : String ])
 
     var plainString: String {
         switch self {

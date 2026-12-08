@@ -10,7 +10,7 @@ import Combine
 import PhotosUI
 import Meta
 import MetaTextKit
-import MastodonMeta
+import PirtchMeta
 import PirtchAsset
 import PirtchCore
 import PirtchUI
