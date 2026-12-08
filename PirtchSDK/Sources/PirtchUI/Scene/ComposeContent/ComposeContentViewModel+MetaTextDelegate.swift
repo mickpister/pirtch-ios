@@ -8,7 +8,7 @@
 import UIKit
 import MetaTextKit
 import TwitterMeta
-import PirtchMeta
+import MastodonMeta
 
 // MARK: - MetaTextDelegate
 extension ComposeContentViewModel: MetaTextDelegate {
@@ -36,22 +36,22 @@ extension ComposeContentViewModel: MetaTextDelegate {
                 self.content = textInput
             }
                 
-            let content = PirtchContent(
+            let content = MastodonContent(
                 content: textInput,
                 emojis: [:] // customEmojiViewModel?.emojis.value.asDictionary ?? [:]
             )
-            let metaContent = PirtchMetaContent.convert(text: content)
+            let metaContent = MastodonMetaContent.convert(text: content)
             return metaContent
             
         case .contentWarning:
             let textInput = textStorage.string.replacingOccurrences(of: "\n", with: " ")
             self.contentWarning = textInput
             
-            let content = PirtchContent(
+            let content = MastodonContent(
                 content: textInput,
                 emojis: [:] // customEmojiViewModel?.emojis.value.asDictionary ?? [:]
             )
-            let metaContent = PirtchMetaContent.convert(text: content)
+            let metaContent = MastodonMetaContent.convert(text: content)
             return metaContent
         }
     }
