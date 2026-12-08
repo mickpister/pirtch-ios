@@ -1,7 +1,7 @@
 // Copyright © 2023 Mastodon gGmbH. All rights reserved.
 
 import Foundation
-import MastodonSDK
+import PirtchSDK
 
 struct FollowersCountHistoryDay: Codable {
     let dstring: String

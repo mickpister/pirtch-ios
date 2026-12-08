@@ -8,7 +8,7 @@
 import UserNotifications
 import CryptoKit
 import AlamofireImage
-import MastodonCore
+import PirtchCore
 
 class NotificationService: UNNotificationServiceExtension {
 
@@ -47,7 +47,7 @@ class NotificationService: UNNotificationServiceExtension {
             }
 
             guard let plaintextData = plaintextData,
-                  let notification = try? JSONDecoder().decode(MastodonPushNotification.self, from: plaintextData) else {
+                  let notification = try? JSONDecoder().decode(PirtchPushNotification.self, from: plaintextData) else {
                 contentHandler(bestAttemptContent)
                 return
             }

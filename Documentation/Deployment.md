@@ -2,7 +2,7 @@
 
 ## Your Device
 
-### As a Mastodon Collaborator WITH access to the Mastodon Apple Developer Program
+### As a Pirtch Collaborator WITH access to the Pirtch Apple Developer Program
 
 To ensure you're able to build the App for your Device please create a `fastlane/devices.txt` and add your device's UDID.
 You may use `fastlane/devices.text.example` as a starting point. Please note that fastlane expects you to use tabs in this file.
@@ -12,7 +12,7 @@ Then run `bundle exec fastlane ios update_certificates` to re-generate the Codes
 
 You should now be able to run the App using Xcode on your Device.
 
-### As a Mastodon Contributor WITHOUT access to the Mastodon Apple Developer Program
+### As a Pirtch Contributor WITHOUT access to the Pirtch Apple Developer Program
 
 To run the App on your Device you'll need to take care of Codesigning yourself by adjusting the App's Codesigning Settings in Xcode to your needs.
 

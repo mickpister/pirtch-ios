@@ -1,13 +1,13 @@
 # Contributing
 
-First, please read the Mastodon project [Contributing guide](https://github.com/mastodon/.github/blob/main/CONTRIBUTING.md).
+First, please read the Pirtch project [Contributing guide](https://github.com/pirtch/.github/blob/main/CONTRIBUTING.md).
 
 In addition, note that user interface changes for our official apps are carried out through a design process that involves core team review - most changes of this kind will not be accepted as community contributions; if they are accepted, they will take time to go through this review.
 
 ## General Information
 
 - File an issue to report a bug or feature request
-- Translate the project in our [Crowdin](https://crowdin.com/project/mastodon-for-ios) project
+- Translate the project in our [Crowdin](https://crowdin.com/project/pirtch-for-ios) project
 - Make a Pull Request to contribute
 
 ## Bug Report
@@ -16,7 +16,7 @@ File an issue about the bug or feature request. Make sure you are installing the
 
 ## Translation
 
-[![Crowdin](https://badges.crowdin.net/mastodon-for-ios/localized.svg)](https://crowdin.com/project/mastodon-for-ios)
+[![Crowdin](https://badges.crowdin.net/pirtch-for-ios/localized.svg)](https://crowdin.com/project/pirtch-for-ios)
 
 The app uses CrowdIn to crowdsource translations. Translations will update regularly via a GitHub action. Please request the language if it is not listed via an issue.
 
@@ -25,7 +25,7 @@ Note that we have switched the main app localizations from using `.strings` and 
 
 ### To add new localized strings:
 
-- Edit `MastodonSDK/Sources/MastodonLocalizations/Resources/Localizable.xcstrings` to add the new string:
+- Edit `PirtchSDK/Sources/PirtchLocalizations/Resources/Localizable.xcstrings` to add the new string:
     - The key should follow our hierarchical naming conventions as you will see in other entries. The key should not be the English string itself.
     - Add the English user-facing text corresponding to the new key.
     - If plural variation is required, use the context menu option "Vary by Plural" to add it.
@@ -33,7 +33,7 @@ Note that we have switched the main app localizations from using `.strings` and 
     - Its place in the hierarchy should match the key you created.
     - Any argument names should match those in the `.xcstrings` entry you created.
     - Static strings can be `let` constants (the device language cannot change without a restart). Strings with substitutions must be functions.
-- Use the new typed strings by importing `MastodonLocalization` and using the `L10nLookup` struct.
+- Use the new typed strings by importing `PirtchLocalization` and using the `L10nLookup` struct.
     - The `L10nLookup` struct will return the proper localization if it is available or fallback to English if it is not.
     - If you see the key itself in the UI, that means the string was not found in the `.xcstrings` file. Check for typos.
 
@@ -50,12 +50,12 @@ Note that we have switched the main app localizations from using `.strings` and 
 - Manually trigger the `CrowdIn/Download translations` GitHub action to pull in any updated translations.
 - Merge the resulting PR from `i18n/crowdin/translations`.
 
-Note: The `.strings` files in `WidgetExtension`, `MastodonIntent`, and `InfoPlist` have not yet been converted to `.xcstrings`, but they also don't seem to have been included in the `swiftgen` workflow.
+Note: The `.strings` files in `WidgetExtension`, `PirtchIntent`, and `InfoPlist` have not yet been converted to `.xcstrings`, but they also don't seem to have been included in the `swiftgen` workflow.
 
 ### To add a new translation language:
 
 - New languages added via CrowdIn should be incorporated automatically.
-- If a new language is not being shown in the UI despite translations being available, ensure that the language code is included in the `.pbxproj` file's `knownRegions` section. This is best accomplished automatically by editing the main bundle's Localizable.xcstrings file at `Mastodon/Resources/Localizable.xcstrings` to add the new language (this MUST be done via the string catalog editor in order to have an effect on the `.pbxproj`; manually editing the json will fail to change the `.pbxproj`). Ensure that you also add a "translation" for the one string in that file for the new language (the "translation" can be any string).
+- If a new language is not being shown in the UI despite translations being available, ensure that the language code is included in the `.pbxproj` file's `knownRegions` section. This is best accomplished automatically by editing the main bundle's Localizable.xcstrings file at `Pirtch/Resources/Localizable.xcstrings` to add the new language (this MUST be done via the string catalog editor in order to have an effect on the `.pbxproj`; manually editing the json will fail to change the `.pbxproj`). Ensure that you also add a "translation" for the one string in that file for the new language (the "translation" can be any string).
 
 ## Pull Request
 

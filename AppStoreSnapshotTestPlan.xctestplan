@@ -15,18 +15,18 @@
   "testTargets" : [
     {
       "selectedTests" : [
-        "MastodonUISnapshotTests\/testSmoke()",
-        "MastodonUISnapshotTests\/testSnapshotCompose()",
-        "MastodonUISnapshotTests\/testSnapshotHome()",
-        "MastodonUISnapshotTests\/testSnapshotProfile()",
-        "MastodonUISnapshotTests\/testSnapshotSearch()",
-        "MastodonUISnapshotTests\/testSnapshotServerRules()",
-        "MastodonUISnapshotTests\/testSnapshotThread()"
+        "PirtchUISnapshotTests\/testSmoke()",
+        "PirtchUISnapshotTests\/testSnapshotCompose()",
+        "PirtchUISnapshotTests\/testSnapshotHome()",
+        "PirtchUISnapshotTests\/testSnapshotProfile()",
+        "PirtchUISnapshotTests\/testSnapshotSearch()",
+        "PirtchUISnapshotTests\/testSnapshotServerRules()",
+        "PirtchUISnapshotTests\/testSnapshotThread()"
       ],
       "target" : {
-        "containerPath" : "container:Mastodon.xcodeproj",
+        "containerPath" : "container:Pirtch.xcodeproj",
         "identifier" : "DB427DF225BAA00100D1B89D",
-        "name" : "MastodonUITests"
+        "name" : "PirtchUITests"
       }
     }
   ],

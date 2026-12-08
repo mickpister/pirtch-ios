@@ -21,33 +21,33 @@ Although it's easily loading timeline with hundreds of thousands of entities due
 - limit the data fetching
 
 ## SwiftUI
-Some view models already migrate to `@Published` annotated output. It's future-proof support for SwiftUI. There are some views already transformed to `SwiftUI` likes `MastodonRegisterView` and `ReportReasonView`.
+Some view models already migrate to `@Published` annotated output. It's future-proof support for SwiftUI. There are some views already transformed to `SwiftUI` likes `PirtchRegisterView` and `ReportReasonView`.
 
 # Take it apart 
 ## Targets
 The app builds with those targets:
 
-- Mastodon: the app itself
+- Pirtch: the app itself
 - NotificationService: E2E push notification service
 - ShareActionExtension: iOS share action
-- MastodonIntent: Siri shortcuts
+- PirtchIntent: Siri shortcuts
 
-## MastodonSDK
+## PirtchSDK
 There is a self-hosted Swift Package that contains the common libraries to build this app. 
 
 - CoreDataStack: Core Data model definition and util methods
-- MastodonAsset: image and font assets
-- MastodonCommon: store App Group ID
-- MastodonCore: the logic for the app
-- MastodonExtension: system API extension utility
-- MastodonLocalization: i18n resources
-- MastodonSDK: Mastodon API client
-- MastodonUI: App UI components
+- PirtchAsset: image and font assets
+- PirtchCommon: store App Group ID
+- PirtchCore: the logic for the app
+- PirtchExtension: system API extension utility
+- PirtchLocalization: i18n resources
+- PirtchSDK: Pirtch API client
+- PirtchUI: App UI components
 
 #### CoreDataStack
 App uses Core Data as the backend to persist all entitles from the server. So the app has the capability to keep the timeline and notifications. Another reason for using a database is it makes the app could respond to entity changes between different sources. For example, a user could skim in the home timeline and then interact with the same post on other pages with favorite or reblog action. Core Data will handle the property modifications and notify the home timeline to update the view.
 
-To simplify the database operations. There is only one persistent store for all accounts. We use `domain` to identify entity for different servers (a.k.a instance). Do not mix the `domain` with the Mastodon remote server name. For example. The domain is `mastodon.online` whereever the post (e.g. post come from `mstdn.jp`) and friends from for the account sign in `mastodon.online`. Also, do not only rely on `id` because it has conflict potential between different `domain`. The unique predicate is `domain` + `id`.
+To simplify the database operations. There is only one persistent store for all accounts. We use `domain` to identify entity for different servers (a.k.a instance). Do not mix the `domain` with the Pirtch remote server name. For example. The domain is `pirtch.online` whereever the post (e.g. post come from `mstdn.jp`) and friends from for the account sign in `pirtch.online`. Also, do not only rely on `id` because it has conflict potential between different `domain`. The unique predicate is `domain` + `id`.
 
 The app use "One stack, two context" setup. There is one main managed object context for UI displaying and another background managed context for entities creating and updating. We assert the background context performs in a queue. Also, the app could accept mulitple background context model. Then the flag `-com.apple.CoreData.ConcurrencyDebug 1` will be usful.
 
@@ -65,34 +65,34 @@ We using the Core Data lightweight migration. Please check the rules detail [her
 ###### How to persist the Entity
 Please check the `Persistence+Status.swift`. We follow the pattern: migrate the old one if exists. Otherwise, create a new one. (Maybe some improvements could be adopted?)
 
-#### MastodonAsset
+#### PirtchAsset
 SwiftGen powered assets package.
 
-#### MastodonCommon
+#### PirtchCommon
 Shared code for preference and configuration.
 
-### MastodonCore
+### PirtchCore
 The core logic to drive the app.
 
-#### MastodonExtension
+#### PirtchExtension
 Utility extension codes for SDK.
 
-#### MastodonLocalization
+#### PirtchLocalization
 The localized strings are now maintained by hand, with translations provided from CrowdIn. See `Documentation/CONTRIBUTING.md`.
 
-#### MastodonSDK
-Mastodon API wrapper with Combine style API.
+#### PirtchSDK
+Pirtch API wrapper with Combine style API.
 
-#### MastodonUI
-Mastodon app UI components.
+#### PirtchUI
+Pirtch app UI components.
 
 ## NotificationService
-Mastodon server accepts push notification register and we use the [toot-relay](https://github.com/DagAgren/toot-relay) to pass the server notifications to APNs. The message is E2E encrypted. The app will create an on-device private key for notification and save it into the keychain.
+Pirtch server accepts push notification register and we use the [toot-relay](https://github.com/DagAgren/toot-relay) to pass the server notifications to APNs. The message is E2E encrypted. The app will create an on-device private key for notification and save it into the keychain.
 
 When the push notification is incoming. iOS will spawn our NotificationService extension to handle the message. At that time the message is decrypted and displayed as a banner or in-app silent notification event when the app is in the foreground. All the notification count and deep-link logic are handled by the main app.
 
 ## ShareActionExtension
 The iOS Share Extension allows users to share links or media from other apps. The app uses the same implementation for the main app and the share extension. Then different is less available memoery for extension so maybe some memory bounded task could crash the app. (Plesae file the issue)
 
-## MastodonIntent
+## PirtchIntent
 iOS Siri shortcut supports. It allows iOS directly publish posts via Shortcut without app launching.

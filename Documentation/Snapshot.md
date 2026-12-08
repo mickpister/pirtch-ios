@@ -1,4 +1,4 @@
-# Mastodon App Store Snapshot Guide
+# Pirtch App Store Snapshot Guide
 This documentation is a guide to create snapshots for App Store. The outer contributor could ignore this.
 
 ## Prepare toolkit 
@@ -20,11 +20,11 @@ You can list the available simulators:
 xcodebuild \
   test \
   -showdestinations \
-  -derivedDataPath '~/Downloads/MastodonBuild/Derived' \
-  -scheme 'Mastodon - Snapshot'
+  -derivedDataPath '~/Downloads/PirtchBuild/Derived' \
+  -scheme 'Pirtch - Snapshot'
 
 # output
-Available destinations for the "Mastodon - Snapshot" scheme:
+Available destinations for the "Pirtch - Snapshot" scheme:
 		{ platform:iOS Simulator, id:7F6D7727-AD49-4B79-B6F5-AEC538925576, OS:15.2, name:iPad (9th generation) }
 		{ platform:iOS Simulator, id:BEB9533C-F786-40E6-8C38-248F6A11FC37, OS:15.2, name:iPad Air (4th generation) }
     …
@@ -35,7 +35,7 @@ Multiple lines for destination will dispatches the parallel snapshot jobs.
 
 
 ## Login before make snapshots
-This script trigger the `MastodonUITests/MastodonUISnapshotTests/testSignInAccount` test case to sign-in the account. The test case may wait for 2FA code or email code. Please input it if needed. Also, you can skip this and sign-in the test account manually.
+This script trigger the `PirtchUITests/PirtchUISnapshotTests/testSignInAccount` test case to sign-in the account. The test case may wait for 2FA code or email code. Please input it if needed. Also, you can skip this and sign-in the test account manually.
 
 Replace the `<Email>` and `<Password>` for test account.
 ```zsh
@@ -45,14 +45,14 @@ TEST_RUNNER_login_domain='<Domain>' \
   TEST_RUNNER_login_password='<Password>' \
   xcodebuild \
   test \
-  -derivedDataPath '~/Downloads/MastodonBuild/Derived' \
-  -scheme 'Mastodon - Snapshot'  \
+  -derivedDataPath '~/Downloads/PirtchBuild/Derived' \
+  -scheme 'Pirtch - Snapshot'  \
   -sdk iphonesimulator \
   -destination 'platform=iOS Simulator,name=iPhone 13 Pro Max' \
   -destination 'platform=iOS Simulator,name=iPhone 8 Plus' \
   -destination 'platform=iOS Simulator,name=iPad Pro (12.9-inch) (5th generation)' \
   -testPlan 'AppStoreSnapshotTestPlan' \
-  -only-testing:MastodonUITests/MastodonUISnapshotTests/testSignInAccount
+  -only-testing:PirtchUITests/PirtchUISnapshotTests/testSignInAccount
 ```
 
 Note: 
@@ -85,8 +85,8 @@ TEST_RUNNER_login_domain='<domain.com>' \
   TEST_RUNNER_profile_id='<profile_id>' \
   xcodebuild \
   test \
-  -derivedDataPath '~/Downloads/MastodonBuild/Derived' \
-  -scheme 'Mastodon - Snapshot'  \
+  -derivedDataPath '~/Downloads/PirtchBuild/Derived' \
+  -scheme 'Pirtch - Snapshot'  \
   -sdk iphonesimulator \
   -destination 'platform=iOS Simulator,name=iPhone 13 Pro Max' \
   -destination 'platform=iOS Simulator,name=iPhone 8 Plus' \
@@ -97,13 +97,13 @@ TEST_RUNNER_login_domain='<domain.com>' \
 
 # output:
 Test session results, code coverage, and logs:
-	/Users/Me/Downloads/MastodonBuild/Derived/Logs/Test/Test-Mastodon - Snapshot-2022.03.03_18-00-38-+0800.xcresult
+	/Users/Me/Downloads/PirtchBuild/Derived/Logs/Test/Test-Pirtch - Snapshot-2022.03.03_18-00-38-+0800.xcresult
 
 ** TEST SUCCEEDED **
 ```
 
 #### Note:
-Add `-only-testing:MastodonUITests/MastodonUISnapshotTests/testSnapshot…` to run specific test case.
+Add `-only-testing:PirtchUITests/PirtchUISnapshotTests/testSnapshot…` to run specific test case.
 
 | Task                | key            | value                                                 |
 | ------------------- | -------------- | ----------------------------------------------------- |
@@ -118,14 +118,14 @@ Use `xcparse screenshots <path_for_xcresult> <path_for_destination>` extracts sn
 
 ```zsh
 # scresult path for previous test case 
-xcparse screenshots '<path_for_xcresult>' ~/Downloads/MastodonBuild/Screenshots/
+xcparse screenshots '<path_for_xcresult>' ~/Downloads/PirtchBuild/Screenshots/
 
 # output
 100% [============]
 🎊 Export complete! 🎊
 
 # group
-cd ~/Downloads/MastodonBuild/Screenshots/
+cd ~/Downloads/PirtchBuild/Screenshots/
 mkdir 'iPhone 8 Plus' 'iPhone 13 Pro Max' 'iPad Pro (12.9-inch) (5th generation)'
 find . -name "*iPad*" -type file -print0 | xargs -0 -I {} mv {} './iPad Pro (12.9-inch) (5th generation)'   
 find . -name "*iPhone 8*" -type file -print0 | xargs -0 -I {} mv {} './iPhone 8 Plus'   

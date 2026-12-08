@@ -2,8 +2,8 @@
 
 import SwiftUI
 import WidgetKit
-import MastodonAsset
-import MastodonLocalization
+import PirtchAsset
+import PirtchLocalization
 import LightChart
 
 struct FollowersCountWidgetView: View {

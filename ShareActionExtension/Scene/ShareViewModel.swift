@@ -1,25 +1,25 @@
 //
 //  ShareViewModel.swift
-//  MastodonShareAction
+//  PirtchShareAction
 //
 //  Created by MainasuK Cirno on 2021-7-16.
 //
 
 import Foundation
 import Combine
-import MastodonSDK
+import PirtchSDK
 import SwiftUI
 import UniformTypeIdentifiers
-import MastodonAsset
-import MastodonLocalization
-import MastodonUI
-import MastodonCore
+import PirtchAsset
+import PirtchLocalization
+import PirtchUI
+import PirtchCore
 
 final class ShareViewModel {
     
     // input
     let context: AppContext
-    @Published var authenticationBox: MastodonAuthenticationBox?
+    @Published var authenticationBox: PirtchAuthenticationBox?
     
     @Published var isPublishing = false
     

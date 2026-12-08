@@ -9,9 +9,9 @@ import Combine
 import UIKit
 import MobileCoreServices
 import UniformTypeIdentifiers
-import MastodonCore
-import MastodonSDK
-import MastodonLocalization
+import PirtchCore
+import PirtchSDK
+import PirtchLocalization
 
 class ActionRequestHandler: NSObject, NSExtensionRequestHandling {
     var extensionContext: NSExtensionContext?
@@ -66,7 +66,7 @@ private extension ActionRequestHandler {
             return doneWithResults(nil)
         }
         
-        Mastodon.API
+        Pirtch.API
             .V2
             .Search
             .search(
@@ -82,11 +82,11 @@ private extension ActionRequestHandler {
                 let value = result.value
                 if let foundAccount = value.accounts.first {
                     self?.doneWithResults([
-                        "openURL": "mastodon://profile/\(foundAccount.acct)"
+                        "openURL": "pirtch://profile/\(foundAccount.acct)"
                     ])
                 } else if let foundStatus = value.statuses.first {
                     self?.doneWithResults([
-                        "openURL": "mastodon://status/\(foundStatus.id)"
+                        "openURL": "pirtch://status/\(foundStatus.id)"
                     ])
                 } else if let foundHashtag = value.hashtags.first {
                     self?.continueWithSearch(foundHashtag.name)
@@ -107,7 +107,7 @@ private extension ActionRequestHandler {
             return
         }
         doneWithResults(
-            ["openURL": "mastodon://search?query=\(query)"]
+            ["openURL": "pirtch://search?query=\(query)"]
         )
     }
 }

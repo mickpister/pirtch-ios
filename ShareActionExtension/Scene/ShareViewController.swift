@@ -7,11 +7,11 @@
 
 import UIKit
 import Combine
-import MastodonCore
-import MastodonUI
-import MastodonSDK
-import MastodonAsset
-import MastodonLocalization
+import PirtchCore
+import PirtchUI
+import PirtchSDK
+import PirtchAsset
+import PirtchLocalization
 import UniformTypeIdentifiers
 
 final class ShareViewController: UIViewController {
@@ -122,7 +122,7 @@ extension ShareViewController {
 
 extension ShareViewController {
     @objc private func cancelBarButtonItemPressed(_ sender: UIBarButtonItem) {
-        extensionContext?.cancelRequest(withError: NSError(domain: "org.joinmastodon.app.ShareActionExtension", code: -1))
+        extensionContext?.cancelRequest(withError: NSError(domain: "org.joinpirtch.app.ShareActionExtension", code: -1))
     }
 
     @objc private func publishBarButtonItemPressed(_ sender: UIBarButtonItem) {
@@ -154,7 +154,7 @@ extension ShareViewController {
 }
 
 extension ShareViewController {
-    private func setupAuthContext() throws -> MastodonAuthenticationBox? {
+    private func setupAuthContext() throws -> PirtchAuthenticationBox? {
 
         return AuthenticationServiceProvider.shared.currentActiveUser.value
     }

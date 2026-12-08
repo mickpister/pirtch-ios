@@ -1,0 +1,60 @@
+//
+//  APIService.swift
+//  Pirtch
+//
+//  Created by sxiaojian on 2021/1/27.
+//
+
+import UIKit
+import Combine
+import PirtchSDK
+import AlamofireImage
+// import AlamofireNetworkActivityIndicator
+
+@MainActor
+public final class APIService {
+    
+    @MainActor
+    public static let shared = { APIService() }()
+    
+    public static let callbackURLScheme = "pirtch"
+    nonisolated public static let oauthCallbackURL = "pirtch://joinpirtch.org/oauth"
+
+    // internal
+    let session: URLSession
+
+    // output
+    public let error = PassthroughSubject<APIError, Never>()
+    
+    private init() {
+        let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "Unknown"
+        let configuration = URLSessionConfiguration.default
+        configuration.httpAdditionalHeaders = ["User-Agent" : "pirtch-ios/" + appVersion]
+        self.session = URLSession(configuration: configuration)
+
+        // setup cache. 10MB RAM + 50MB Disk
+        URLCache.shared = URLCache(memoryCapacity: 10 * 1024 * 1024, diskCapacity: 50 * 1024 * 1024, diskPath: nil)
+        
+        // enable network activity manager for AlamofireImage
+        // NetworkActivityIndicatorManager.shared.isEnabled = true
+        // NetworkActivityIndicatorManager.shared.startDelay = 0.2
+        // NetworkActivityIndicatorManager.shared.completionDelay = 0.5
+        
+        UIImageView.af.sharedImageDownloader = ImageDownloader(downloadPrioritization: .lifo)
+    }
+    
+    public static func isolatedService() -> APIService {
+        return APIService()
+    }
+}
+
+extension APIService {
+    nonisolated public static let onceRequestStatusMaxCount = 100
+    public static let onceRequestUserMaxCount = 100
+    public static let onceRequestDomainBlocksMaxCount = 100
+}
+
+extension APIService {
+    public enum Persist { }
+    public enum CoreData { }
+}

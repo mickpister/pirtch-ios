@@ -1,0 +1,66 @@
+// Copyright © 2025 Mastodon gGmbH. All rights reserved.
+
+import PirtchCore
+import PirtchSDK
+import SwiftUI
+
+@MainActor
+@Observable class AccountRowViewModel {
+    private(set) var account: PirtchAccount
+    private var relationshipViewModel = RelationshipViewModel()
+    private(set) var suggestionReasons: [Pirtch.Entity.V2.SuggestionAccount.SuggestionReason]?
+    weak var actionHandler: PirtchPostMenuActionHandler?
+    var relationshipButton: RelationshipButtonType = .updating
+    var accountFollowsMe: Bool? {
+        switch relationshipViewModel.relationship {
+        case .isMe, .none:
+            nil
+        case .isNotMe(let info):
+            info?.theyFollowMe
+        }
+    }
+    nonisolated let id: Pirtch.Entity.Account.ID
+    
+    public var myRelationship: PirtchAccount.Relationship? { relationshipViewModel.relationship }
+    
+    init(account: PirtchAccount, suggestedBecause: [Pirtch.Entity.V2.SuggestionAccount.SuggestionReason]?) {
+        self.account = account
+        self.id = account.id
+        suggestionReasons = suggestedBecause
+    }
+    
+    func prepareForDisplay(withRelationship relationship: PirtchAccount.Relationship) {
+        relationshipViewModel.prepareForDisplay(relationship: relationship, theirAccountIsLocked: account.locked)
+        relationshipButton = relationshipViewModel.button
+    }
+    
+    func updateAccount(_ updated: PirtchAccount, suggestionReasons: [Pirtch.Entity.V2.SuggestionAccount.SuggestionReason]?) {
+        account = updated
+        if let suggestionReasons {
+            self.suggestionReasons = suggestionReasons
+        }
+    }
+    
+    func doRelationshipButtonAction(navigator: PirtchNavigationRouter) async throws {
+        if let action = relationshipViewModel.button.buttonAction.pirtchRelationshipMenuAction {
+            try await relationshipViewModel.doMenuAction(action, forAccount: account, navigator: navigator)
+        }
+    }
+}
+
+extension AccountRowViewModel: FeedCoordinatorUpdatable {
+    func incorporateUpdate(_ update: UpdatedElement) {
+        switch update {
+        case .hashtag, .deletedPost, .post:
+            break
+        case .relationship(let updated):
+            if relationshipViewModel.relationship?.refersToSameAccount(as: updated) == true {
+                relationshipViewModel.prepareForDisplay(relationship: updated, theirAccountIsLocked: account.locked)
+                relationshipButton = relationshipViewModel.button
+            }
+        case .domainBlockChange(let domain, let isBlocked):
+            guard account.domain == domain else { return }
+            relationshipViewModel.updateForDomainBlockChange(isBlocked: isBlocked)
+        }
+    }
+}

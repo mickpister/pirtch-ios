@@ -2,10 +2,10 @@
 
 import SwiftUI
 import WidgetKit
-import MastodonSDK
-import MastodonAsset
-import MastodonUI
-import MastodonLocalization
+import PirtchSDK
+import PirtchAsset
+import PirtchUI
+import PirtchLocalization
 
 struct LatestFollowersWidgetView: View {
     private let dateFormatter: DateFormatter = {
@@ -149,7 +149,7 @@ struct LatestFollowersWidgetView: View {
 /// This code is used to strip HTML tags from the bio description as the widgets currently dont support
 /// rich text rendering due to the lack of SwiftUI-only components for this purpose.
 /// todo: Implement rich text rendering for bio description and remove this code
-/// https://github.com/mastodon/mastodon-ios/issues/921
+/// https://github.com/pirtch/pirtch-ios/issues/921
 private extension LatestFollowersEntryAccountable {
     var noteWithoutHtmlTags: String? {
         do {
