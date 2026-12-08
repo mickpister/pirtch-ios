@@ -41,6 +41,39 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build/sim $SIGNING_FLAGS \
             | tee build-sim.log | tail -n 200
+      - name: Choose simulator
+        id: sim
+        run: |
+          ID=$(xcrun simctl list devices available --json | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          cands=[]
+          for runtime,devs in d.items():
+              if "iOS" not in runtime: continue
+              for dev in devs:
+                  if dev.get("isAvailable"):
+                      cands.append((dev["name"], dev["udid"]))
+          prefer=["iPhone 18 Pro","iPhone 17","iPhone Duo"]
+          cands.sort(key=lambda c: (prefer.index(c[0]) if c[0] in prefer else 99))
+          print(cands[0][1])
+          ')
+          echo "Simulator: $ID"
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+      - name: Build tests (simulator, unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project Pirtch.xcodeproj -scheme Pirtch \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath build/sim $SIGNING_FLAGS \
+            | tee build-tests.log | tail -n 200
+      - name: Run tests (simulator)
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project Pirtch.xcodeproj -scheme Pirtch \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath build/sim $SIGNING_FLAGS \
+            -resultBundlePath build/tests.xcresult \
+            | tee test-run.log | tail -n 300
       - name: Build unsigned iOS app
         run: |
           set -o pipefail
@@ -65,4 +98,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: build-logs
-          path: build-*.log
+          path: |
+            build-*.log
+            test-run.log
