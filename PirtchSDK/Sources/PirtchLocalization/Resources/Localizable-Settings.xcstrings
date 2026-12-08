@@ -2,7 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Scene.Settings.Overview.feedbackSubtitle" : {
-      "comment" : "Subtitle for button that takes you to an external webpage where you can provide feedback on the app or Mastodon service",
+      "comment" : "Subtitle for button that takes you to an external webpage where you can provide feedback on the app or Pirtch service",
       "extractionState" : "manual",
       "localizations" : {
         "an" : {
@@ -314,7 +314,7 @@
       }
     },
     "Scene.Settings.Overview.feedbackTitle" : {
-      "comment" : "Title for button that takes you to an external webpage where you can provide feedback on the app or Mastodon service",
+      "comment" : "Title for button that takes you to an external webpage where you can provide feedback on the app or Pirtch service",
       "extractionState" : "manual",
       "localizations" : {
         "an" : {

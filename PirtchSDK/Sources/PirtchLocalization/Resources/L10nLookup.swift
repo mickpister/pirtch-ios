@@ -1,6 +1,6 @@
 //
 //  L10nLookup.swift
-//  MastodonSDK
+//  PirtchSDK
 //
 //  Created by Shannon Hughes on 11/19/25.
 //
@@ -730,9 +730,9 @@ public extension L10nLookup.Scene.EditProfile {
     }
 }
 
-// These translations are in the Localizable-MastodonMenuAction.xcstrings file
+// These translations are in the Localizable-PirtchMenuAction.xcstrings file
 public extension L10nLookup {
-    struct MastodonMenuAction {
+    struct PirtchMenuAction {
         public static func follow(_ username: String) -> String {
             return L10n.Common.Controls.Actions.follow(username)
         }
@@ -740,26 +740,26 @@ public extension L10nLookup {
             return L10n.Common.Controls.Actions.unfollow(username)
         }
         public static let featureOnMyProfile: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.featureOnMyProfile")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.featureOnMyProfile")
             return result
         }()
         public static let stopFeaturingOnMyProfile: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.stopFeaturingOnMyProfile")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.stopFeaturingOnMyProfile")
             return result
         }()
         public static let hideBoosts: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.hideBoosts")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.hideBoosts")
             return result
         }()
         public static var showBoosts: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.showBoosts")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.showBoosts")
             return result
         }()
         public static let muteConversation: String = {
-            tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.muteConversation")
+            tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.muteConversation")
         }()
         public static let unmuteConversation: String = {
-           tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.unmuteConversation")
+           tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.unmuteConversation")
         }()
         public static func mute(_ username: String) -> String {
             return L10n.Common.Controls.Friendship.muteUser(username)
@@ -769,7 +769,7 @@ public extension L10nLookup {
             
         }
         public static let removeFollower: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.removeFollower")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.removeFollower")
             return result
         }()
         public static func blockUser(_ username: String) -> String {
@@ -782,117 +782,117 @@ public extension L10nLookup {
             return L10n.Common.Controls.Actions.reportUser(username)
         }
         public static func blockDomain(_ domainName: String) -> String {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.blockDomain", domainName)
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.blockDomain", domainName)
             return result
         }
         public static func unblockDomain(_ domainName: String) -> String {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.unblockDomain", domainName)
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.unblockDomain", domainName)
             return result
         }
         public static let editPersonalNote: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.editPersonalNote")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.editPersonalNote")
             return result
         }()
         public static let addPersonalNote: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.addPersonalNote")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.addPersonalNote")
             return result
         }()
         
         public static let confirmShowFeaturedTabTitle: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.confirmShowFeaturedTabTitle")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.confirmShowFeaturedTabTitle")
             return result
         }()
         public static func confirmFollowBeforeAddingToListTitle(username: String) -> String {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.confirmFollowBeforeAddingToListTitle", username)
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.confirmFollowBeforeAddingToListTitle", username)
             return result
         }
         public static let confirmRemoveFollowerTitle: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.confirmRemoveFollowerTitle")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.confirmRemoveFollowerTitle")
             return result
         }()
         public static func confirmShowFeatureTabMessage(featureItem: String) -> String {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.confirmShowFeatureTabMessage", featureItem)
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.confirmShowFeatureTabMessage", featureItem)
             return result
         }
         public static func confirmFollowBeforeAddingToListMessage(username: String) -> String {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.confirmFollowBeforeAddingToListMessage", username)
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.confirmFollowBeforeAddingToListMessage", username)
             return result
         }
         public static func confirmRemoveFollowerMessage(username: String) -> String {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.confirmRemoveFollowerMessage", username)
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.confirmRemoveFollowerMessage", username)
             return result
         }
         public static let copyLink: String = {
-            tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.copyLink")
+            tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.copyLink")
         }()
         public static let confirmShowFeaturedTabButton: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.confirmShowFeaturedTabButton")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.confirmShowFeaturedTabButton")
             return result
         }()
         public static let confirmFollowButton: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.confirmFollowButton")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.confirmFollowButton")
             return result
         }()
         
         public static func confirmBlockUserMessage(bulletNumber: Int) -> String {
-            let result = tr("Localizable-MastodonMenuAction", "RelationshipActions.ConfirmBlockUserMessage.bullet\(bulletNumber)")
+            let result = tr("Localizable-PirtchMenuAction", "RelationshipActions.ConfirmBlockUserMessage.bullet\(bulletNumber)")
             return result
         }
     }
 }
 
-public extension L10nLookup.MastodonMenuAction {
+public extension L10nLookup.PirtchMenuAction {
     struct Navigation {
         public static let share: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.Navigation.share")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.Navigation.share")
             return result
         }()
         public static let openInBrowser: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.Navigation.openInBrowser")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.Navigation.openInBrowser")
             return result
         }()
         public static let favorites: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.Navigation.favorites")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.Navigation.favorites")
             return result
         }()
         public static let bookmarks: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.Navigation.bookmarks")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.Navigation.bookmarks")
             return result
         }()
         public static let followedHashtags: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.Navigation.followedHashtags")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.Navigation.followedHashtags")
             return result
         }()
         public static let accountSettings: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.Navigation.accountSettings")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.Navigation.accountSettings")
             return result
         }()
         public static let viewCollection: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.Navigation.viewCollection")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.Navigation.viewCollection")
             return result
         }()
         public static let compose: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.Navigation.compose")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.Navigation.compose")
             return result
         }()
         public static let edit: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.Navigation.edit")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.Navigation.edit")
             return result
         }()
         public static let quote: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.Navigation.quote")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.Navigation.quote")
             return result
         }()
         public static let mention: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.Navigation.mention")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.Navigation.mention")
             return result
         }()
         public static let privatelyMention: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.Navigation.privatelyMention")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.Navigation.privatelyMention")
             return result
         }()
         public static let addToList: String = {
-            let result = tr("Localizable-MastodonMenuAction", "Common.Controls.Actions.Navigation.addToList")
+            let result = tr("Localizable-PirtchMenuAction", "Common.Controls.Actions.Navigation.addToList")
             return result
         }()
     }

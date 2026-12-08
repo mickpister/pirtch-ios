@@ -1,8 +1,8 @@
-"16wxgf" = "Сообщение о Mastodon";
+"16wxgf" = "Сообщение о Pirtch";
 
 "751xkl" = "Текстовое содержание";
 
-"CsR7G2" = "Сообщение о Mastodon";
+"CsR7G2" = "Сообщение о Pirtch";
 
 "HZSGTr" = "Какой контент размещать?";
 
@@ -14,7 +14,7 @@
 
 "RxSqsb" = "Пост";
 
-"WCIR3D" = "Разместить ${content} на Mastodon";
+"WCIR3D" = "Разместить ${content} на Pirtch";
 
 "ZKJSNu" = "Пост";
 
@@ -32,7 +32,7 @@
 
 "ayoYEb-ehFLjY" = "${content}, Только последователи";
 
-"dUyuGg" = "Пост о Mastodon";
+"dUyuGg" = "Пост о Pirtch";
 
 "dYQ5NN" = "Публичный";
 

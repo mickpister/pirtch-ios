@@ -133,8 +133,8 @@ public enum L10n {
       public enum TranslationFailed {
         /// OK
         public static let button = L10n.tr("Localizable", "Common.Alerts.TranslationFailed.Button", fallback: "OK")
-        /// Translation failed. Maybe the administrator has not enabled translations on this server or this server is running an older version of Mastodon where translations are not yet supported.
-        public static let message = L10n.tr("Localizable", "Common.Alerts.TranslationFailed.Message", fallback: "Translation failed. Maybe the administrator has not enabled translations on this server or this server is running an older version of Mastodon where translations are not yet supported.")
+        /// Translation failed. Maybe the administrator has not enabled translations on this server or this server is running an older version of Pirtch where translations are not yet supported.
+        public static let message = L10n.tr("Localizable", "Common.Alerts.TranslationFailed.Message", fallback: "Translation failed. Maybe the administrator has not enabled translations on this server or this server is running an older version of Pirtch where translations are not yet supported.")
         /// Note
         public static let title = L10n.tr("Localizable", "Common.Alerts.TranslationFailed.Title", fallback: "Note")
       }
@@ -542,8 +542,8 @@ public enum L10n {
           public static let hiddenByFilter = L10n.tr("Localizable", "Common.Controls.Status.Quote.HiddenByFilter", fallback: "Hidden due to one of your filters")
           /// Post pending
           public static let pending = L10n.tr("Localizable", "Common.Controls.Status.Quote.Pending", fallback: "Post pending")
-          /// On Mastodon, you can control whether someone can quote you. This post is pending while we’re getting the original author’s approval.
-          public static let pendingExplanationMessage = L10n.tr("Localizable", "Common.Controls.Status.Quote.PendingExplanationMessage", fallback: "On Mastodon, you can control whether someone can quote you. This post is pending while we’re getting the original author’s approval.")
+          /// On Pirtch, you can control whether someone can quote you. This post is pending while we’re getting the original author’s approval.
+          public static let pendingExplanationMessage = L10n.tr("Localizable", "Common.Controls.Status.Quote.PendingExplanationMessage", fallback: "On Pirtch, you can control whether someone can quote you. This post is pending while we’re getting the original author’s approval.")
           /// Post removed by author
           public static let removedByAuthor = L10n.tr("Localizable", "Common.Controls.Status.Quote.RemovedByAuthor", fallback: "Post removed by author")
           /// Post unavailable
@@ -656,8 +656,8 @@ public enum L10n {
   }
   public enum Extension {
     public enum OpenIn {
-      /// This doesn't seem to be a valid Mastodon link.
-      public static let invalidLinkError = L10n.tr("Localizable", "Extension.OpenIn.InvalidLinkError", fallback: "This doesn't seem to be a valid Mastodon link.")
+      /// This doesn't seem to be a valid Pirtch link.
+      public static let invalidLinkError = L10n.tr("Localizable", "Extension.OpenIn.InvalidLinkError", fallback: "This doesn't seem to be a valid Pirtch link.")
     }
   }
   public enum Scene {
@@ -712,9 +712,9 @@ public enum L10n {
       }
       public enum Attachment {
         /// This %@ is broken and can’t be
-        /// uploaded to Mastodon.
+        /// uploaded to Pirtch.
         public static func attachmentBroken(_ p1: Any) -> String {
-          return L10n.tr("Localizable", "Scene.Compose.Attachment.AttachmentBroken", String(describing: p1), fallback: "This %@ is broken and can’t be\nuploaded to Mastodon.")
+          return L10n.tr("Localizable", "Scene.Compose.Attachment.AttachmentBroken", String(describing: p1), fallback: "This %@ is broken and can’t be\nuploaded to Pirtch.")
         }
         /// Attachment too large
         public static let attachmentTooLarge = L10n.tr("Localizable", "Scene.Compose.Attachment.AttachmentTooLarge", fallback: "Attachment too large")
@@ -934,8 +934,8 @@ public enum L10n {
       }
     }
     public enum Discovery {
-      /// These are the posts gaining traction in your corner of Mastodon.
-      public static let intro = L10n.tr("Localizable", "Scene.Discovery.Intro", fallback: "These are the posts gaining traction in your corner of Mastodon.")
+      /// These are the posts gaining traction in your corner of Pirtch.
+      public static let intro = L10n.tr("Localizable", "Scene.Discovery.Intro", fallback: "These are the posts gaining traction in your corner of Pirtch.")
       public enum Tabs {
         /// Community
         public static let community = L10n.tr("Localizable", "Scene.Discovery.Tabs.Community", fallback: "Community")
@@ -1292,11 +1292,11 @@ public enum L10n {
       }
     }
     public enum Privacy {
-      /// Although the Mastodon app does not collect any data, the server you sign up through may have a different policy.
+      /// Although the Pirtch app does not collect any data, the server you sign up through may have a different policy.
       /// 
       /// If you disagree with the policy for **%@**, you can go back and pick a different server.
       public static func description(_ p1: Any) -> String {
-        return L10n.tr("Localizable", "Scene.Privacy.Description", String(describing: p1), fallback: "Although the Mastodon app does not collect any data, the server you sign up through may have a different policy.\n\nIf you disagree with the policy for **%@**, you can go back and pick a different server.")
+        return L10n.tr("Localizable", "Scene.Privacy.Description", String(describing: p1), fallback: "Although the Pirtch app does not collect any data, the server you sign up through may have a different policy.\n\nIf you disagree with the policy for **%@**, you can go back and pick a different server.")
       }
       /// Terms of Service - %@
       public static func termsOfService(_ p1: Any) -> String {
@@ -1315,8 +1315,8 @@ public enum L10n {
         public static let confirm = L10n.tr("Localizable", "Scene.Privacy.Button.Confirm", fallback: "I Agree")
       }
       public enum Policy {
-        /// Privacy Policy - Mastodon for iOS
-        public static let ios = L10n.tr("Localizable", "Scene.Privacy.Policy.Ios", fallback: "Privacy Policy - Mastodon for iOS")
+        /// Privacy Policy - Pirtch for iOS
+        public static let ios = L10n.tr("Localizable", "Scene.Privacy.Policy.Ios", fallback: "Privacy Policy - Pirtch for iOS")
         /// Privacy Policy - %@
         public static func server(_ p1: Any) -> String {
           return L10n.tr("Localizable", "Scene.Privacy.Policy.Server", String(describing: p1), fallback: "Privacy Policy - %@")
@@ -1627,8 +1627,8 @@ public enum L10n {
         public static func unfollowUser(_ p1: Any) -> String {
           return L10n.tr("Localizable", "Scene.Report.StepFinal.UnfollowUser", String(describing: p1), fallback: "Unfollow %@")
         }
-        /// When you see something you don’t like on Mastodon, you can remove the person from your experience.
-        public static let whenYouSeeSomethingYouDontLikeOnMastodonYouCanRemoveThePersonFromYourExperience = L10n.tr("Localizable", "Scene.Report.StepFinal.WhenYouSeeSomethingYouDontLikeOnMastodonYouCanRemoveThePersonFromYourExperience.", fallback: "When you see something you don’t like on Mastodon, you can remove the person from your experience.")
+        /// When you see something you don’t like on Pirtch, you can remove the person from your experience.
+        public static let whenYouSeeSomethingYouDontLikeOnPirtchYouCanRemoveThePersonFromYourExperience = L10n.tr("Localizable", "Scene.Report.StepFinal.WhenYouSeeSomethingYouDontLikeOnPirtchYouCanRemoveThePersonFromYourExperience.", fallback: "When you see something you don’t like on Pirtch, you can remove the person from your experience.")
         /// While we review this, you can take action against %@
         public static func whileWeReviewThisYouCanTakeActionAgainstUser(_ p1: Any) -> String {
           return L10n.tr("Localizable", "Scene.Report.StepFinal.WhileWeReviewThisYouCanTakeActionAgainstUser", String(describing: p1), fallback: "While we review this, you can take action against %@")
@@ -1712,8 +1712,8 @@ public enum L10n {
           public static func peopleTalking(_ p1: Any) -> String {
             return L10n.tr("Localizable", "Scene.Search.Recommend.HashTag.PeopleTalking", String(describing: p1), fallback: "%@ people are talking")
           }
-          /// Trending on Mastodon
-          public static let title = L10n.tr("Localizable", "Scene.Search.Recommend.HashTag.Title", fallback: "Trending on Mastodon")
+          /// Trending on Pirtch
+          public static let title = L10n.tr("Localizable", "Scene.Search.Recommend.HashTag.Title", fallback: "Trending on Pirtch")
         }
       }
       public enum SearchBar {
@@ -1747,8 +1747,8 @@ public enum L10n {
         }
         /// Recent searches
         public static let recentSearch = L10n.tr("Localizable", "Scene.Search.Searching.RecentSearch", fallback: "Recent searches")
-        /// Open URL in Mastodon
-        public static let url = L10n.tr("Localizable", "Scene.Search.Searching.Url", fallback: "Open URL in Mastodon")
+        /// Open URL in Pirtch
+        public static let url = L10n.tr("Localizable", "Scene.Search.Searching.Url", fallback: "Open URL in Pirtch")
         public enum EmptyState {
           /// No results
           public static let noResults = L10n.tr("Localizable", "Scene.Search.Searching.EmptyState.NoResults", fallback: "No results")
@@ -1868,23 +1868,23 @@ public enum L10n {
       }
     }
     public enum Settings {
-      public enum AboutMastodon {
+      public enum AboutPirtch {
         /// Clear Media Storage
-        public static let clearMediaStorage = L10n.tr("Localizable", "Scene.Settings.AboutMastodon.ClearMediaStorage", fallback: "Clear Media Storage")
-        /// Contribute to Mastodon
-        public static let contributeToMastodon = L10n.tr("Localizable", "Scene.Settings.AboutMastodon.ContributeToMastodon", fallback: "Contribute to Mastodon")
+        public static let clearMediaStorage = L10n.tr("Localizable", "Scene.Settings.AboutPirtch.ClearMediaStorage", fallback: "Clear Media Storage")
+        /// Contribute to Pirtch
+        public static let contributeToPirtch = L10n.tr("Localizable", "Scene.Settings.AboutPirtch.ContributeToPirtch", fallback: "Contribute to Pirtch")
         /// Even More Settings
-        public static let moreSettings = L10n.tr("Localizable", "Scene.Settings.AboutMastodon.MoreSettings", fallback: "Even More Settings")
+        public static let moreSettings = L10n.tr("Localizable", "Scene.Settings.AboutPirtch.MoreSettings", fallback: "Even More Settings")
         /// Privacy Policy
-        public static let privacyPolicy = L10n.tr("Localizable", "Scene.Settings.AboutMastodon.PrivacyPolicy", fallback: "Privacy Policy")
+        public static let privacyPolicy = L10n.tr("Localizable", "Scene.Settings.AboutPirtch.PrivacyPolicy", fallback: "Privacy Policy")
         /// About
-        public static let title = L10n.tr("Localizable", "Scene.Settings.AboutMastodon.Title", fallback: "About")
+        public static let title = L10n.tr("Localizable", "Scene.Settings.AboutPirtch.Title", fallback: "About")
       }
       public enum Donation {
         /// Manage donations
         public static let manage = L10n.tr("Localizable", "Scene.Settings.Donation.Manage", fallback: "Manage donations")
-        /// Donate to Mastodon
-        public static let title = L10n.tr("Localizable", "Scene.Settings.Donation.Title", fallback: "Donate to Mastodon")
+        /// Donate to Pirtch
+        public static let title = L10n.tr("Localizable", "Scene.Settings.Donation.Title", fallback: "Donate to Pirtch")
       }
       public enum General {
         /// General
@@ -1926,8 +1926,8 @@ public enum L10n {
         public enum Links {
           /// Open in Browser
           public static let openInBrowser = L10n.tr("Localizable", "Scene.Settings.General.Links.OpenInBrowser", fallback: "Open in Browser")
-          /// Open in Mastodon
-          public static let openInMastodon = L10n.tr("Localizable", "Scene.Settings.General.Links.OpenInMastodon", fallback: "Open in Mastodon")
+          /// Open in Pirtch
+          public static let openInPirtch = L10n.tr("Localizable", "Scene.Settings.General.Links.OpenInPirtch", fallback: "Open in Pirtch")
           /// Links
           public static let sectionTitle = L10n.tr("Localizable", "Scene.Settings.General.Links.SectionTitle", fallback: "Links")
         }
@@ -1955,8 +1955,8 @@ public enum L10n {
         }
       }
       public enum Overview {
-        /// About Mastodon
-        public static let aboutMastodon = L10n.tr("Localizable", "Scene.Settings.Overview.AboutMastodon", fallback: "About Mastodon")
+        /// About Pirtch
+        public static let aboutPirtch = L10n.tr("Localizable", "Scene.Settings.Overview.AboutPirtch", fallback: "About Pirtch")
         /// General
         public static let general = L10n.tr("Localizable", "Scene.Settings.Overview.General", fallback: "General")
         /// Logout %@
@@ -1969,8 +1969,8 @@ public enum L10n {
         public static let privacySafety = L10n.tr("Localizable", "Scene.Settings.Overview.PrivacySafety", fallback: "Privacy & Safety")
         /// Server Details
         public static let serverDetails = L10n.tr("Localizable", "Scene.Settings.Overview.ServerDetails", fallback: "Server Details")
-        /// Donate to Mastodon
-        public static let supportMastodon = L10n.tr("Localizable", "Scene.Settings.Overview.SupportMastodon", fallback: "Donate to Mastodon")
+        /// Donate to Pirtch
+        public static let supportPirtch = L10n.tr("Localizable", "Scene.Settings.Overview.SupportPirtch", fallback: "Donate to Pirtch")
         /// Settings
         public static let title = L10n.tr("Localizable", "Scene.Settings.Overview.Title", fallback: "Settings")
       }
@@ -1988,16 +1988,16 @@ public enum L10n {
         public enum PostingDefaults {
           /// Only your followers
           public static let followersOnlyHint = L10n.tr("Localizable", "Scene.Settings.PrivacySafety.PostingDefaults.FollowersOnlyHint", fallback: "Only your followers")
-          /// Followers-only posts authored on Mastodon can’t be quoted by others.
-          public static let followersOnlyQuotabilityHint = L10n.tr("Localizable", "Scene.Settings.PrivacySafety.PostingDefaults.FollowersOnlyQuotabilityHint", fallback: "Followers-only posts authored on Mastodon can’t be quoted by others.")
+          /// Followers-only posts authored on Pirtch can’t be quoted by others.
+          public static let followersOnlyQuotabilityHint = L10n.tr("Localizable", "Scene.Settings.PrivacySafety.PostingDefaults.FollowersOnlyQuotabilityHint", fallback: "Followers-only posts authored on Pirtch can’t be quoted by others.")
           /// Everyone mentioned in the post
           public static let privateMentionHint = L10n.tr("Localizable", "Scene.Settings.PrivacySafety.PostingDefaults.PrivateMentionHint", fallback: "Everyone mentioned in the post")
-          /// Private mentions authored on Mastodon can’t be quoted by others.
-          public static let privateMentionQuotabilityHint = L10n.tr("Localizable", "Scene.Settings.PrivacySafety.PostingDefaults.PrivateMentionQuotabilityHint", fallback: "Private mentions authored on Mastodon can’t be quoted by others.")
-          /// Anyone on and off Mastodon
-          public static let publicHint = L10n.tr("Localizable", "Scene.Settings.PrivacySafety.PostingDefaults.PublicHint", fallback: "Anyone on and off Mastodon")
-          /// Hidden from Mastodon search results, trending, and public timelines
-          public static let quietPublicHint = L10n.tr("Localizable", "Scene.Settings.PrivacySafety.PostingDefaults.QuietPublicHint", fallback: "Hidden from Mastodon search results, trending, and public timelines")
+          /// Private mentions authored on Pirtch can’t be quoted by others.
+          public static let privateMentionQuotabilityHint = L10n.tr("Localizable", "Scene.Settings.PrivacySafety.PostingDefaults.PrivateMentionQuotabilityHint", fallback: "Private mentions authored on Pirtch can’t be quoted by others.")
+          /// Anyone on and off Pirtch
+          public static let publicHint = L10n.tr("Localizable", "Scene.Settings.PrivacySafety.PostingDefaults.PublicHint", fallback: "Anyone on and off Pirtch")
+          /// Hidden from Pirtch search results, trending, and public timelines
+          public static let quietPublicHint = L10n.tr("Localizable", "Scene.Settings.PrivacySafety.PostingDefaults.QuietPublicHint", fallback: "Hidden from Pirtch search results, trending, and public timelines")
           /// When people quote you, their post will also be hidden from trending timelines.
           public static let quietPublicQuotabilityHint = L10n.tr("Localizable", "Scene.Settings.PrivacySafety.PostingDefaults.QuietPublicQuotabilityHint", fallback: "When people quote you, their post will also be hidden from trending timelines.")
           /// These settings will be used as defaults when you create new posts, but you can edit them per post within the composer.
@@ -2036,8 +2036,8 @@ public enum L10n {
     public enum SuggestionAccount {
       /// Follow all
       public static let followAll = L10n.tr("Localizable", "Scene.SuggestionAccount.FollowAll", fallback: "Follow all")
-      /// Popular on Mastodon
-      public static let title = L10n.tr("Localizable", "Scene.SuggestionAccount.Title", fallback: "Popular on Mastodon")
+      /// Popular on Pirtch
+      public static let title = L10n.tr("Localizable", "Scene.SuggestionAccount.Title", fallback: "Popular on Pirtch")
     }
     public enum Thread {
       /// Post
@@ -2060,20 +2060,20 @@ public enum L10n {
       public static let pickServer = L10n.tr("Localizable", "Scene.Welcome.PickServer", fallback: "Pick another server")
       public enum Education {
         public enum A11Y {
-          public enum WhatIsMastodon {
-            /// What is Mastodon?
-            public static let title = L10n.tr("Localizable", "Scene.Welcome.Education.A11Y.WhatIsMastodon.Title", fallback: "What is Mastodon?")
+          public enum WhatIsPirtch {
+            /// What is Pirtch?
+            public static let title = L10n.tr("Localizable", "Scene.Welcome.Education.A11Y.WhatIsPirtch.Title", fallback: "What is Pirtch?")
           }
         }
-        public enum Mastodon {
-          /// Mastodon is a decentralized social network, meaning no single company controls it. It’s made up of many independently-run servers, all connected together.
-          public static let description = L10n.tr("Localizable", "Scene.Welcome.Education.Mastodon.Description", fallback: "Mastodon is a decentralized social network, meaning no single company controls it. It’s made up of many independently-run servers, all connected together.")
-          /// Welcome to Mastodon
-          public static let title = L10n.tr("Localizable", "Scene.Welcome.Education.Mastodon.Title", fallback: "Welcome to Mastodon")
+        public enum Pirtch {
+          /// Pirtch is a decentralized social network, meaning no single company controls it. It’s made up of many independently-run servers, all connected together.
+          public static let description = L10n.tr("Localizable", "Scene.Welcome.Education.Pirtch.Description", fallback: "Pirtch is a decentralized social network, meaning no single company controls it. It’s made up of many independently-run servers, all connected together.")
+          /// Welcome to Pirtch
+          public static let title = L10n.tr("Localizable", "Scene.Welcome.Education.Pirtch.Title", fallback: "Welcome to Pirtch")
         }
         public enum Servers {
-          /// Every Mastodon account is hosted on a server — each with its own values, rules, & admins. No matter which one you pick, you can follow and interact with people on any server.
-          public static let description = L10n.tr("Localizable", "Scene.Welcome.Education.Servers.Description", fallback: "Every Mastodon account is hosted on a server — each with its own values, rules, & admins. No matter which one you pick, you can follow and interact with people on any server.")
+          /// Every Pirtch account is hosted on a server — each with its own values, rules, & admins. No matter which one you pick, you can follow and interact with people on any server.
+          public static let description = L10n.tr("Localizable", "Scene.Welcome.Education.Servers.Description", fallback: "Every Pirtch account is hosted on a server — each with its own values, rules, & admins. No matter which one you pick, you can follow and interact with people on any server.")
           /// What are servers?
           public static let title = L10n.tr("Localizable", "Scene.Welcome.Education.Servers.Title", fallback: "What are servers?")
         }
@@ -2088,8 +2088,8 @@ public enum L10n {
     public enum Common {
       /// Sorry but this Widget family is unsupported.
       public static let unsupportedWidgetFamily = L10n.tr("Localizable", "Widget.Common.UnsupportedWidgetFamily", fallback: "Sorry but this Widget family is unsupported.")
-      /// Please open Mastodon to log in to an Account.
-      public static let userNotLoggedIn = L10n.tr("Localizable", "Widget.Common.UserNotLoggedIn", fallback: "Please open Mastodon to log in to an Account.")
+      /// Please open Pirtch to log in to an Account.
+      public static let userNotLoggedIn = L10n.tr("Localizable", "Widget.Common.UserNotLoggedIn", fallback: "Please open Pirtch to log in to an Account.")
     }
     public enum FollowersCount {
       /// Show number of followers.
@@ -2111,20 +2111,20 @@ public enum L10n {
         public static let displayName = L10n.tr("Localizable", "Widget.Hashtag.Configuration.DisplayName", fallback: "Hashtag")
       }
       public enum NotFound {
-        /// @johnMastodon@no-such.account
-        public static let account = L10n.tr("Localizable", "Widget.Hashtag.NotFound.Account", fallback: "@johnMastodon@no-such.account")
-        /// John Mastodon
-        public static let accountName = L10n.tr("Localizable", "Widget.Hashtag.NotFound.AccountName", fallback: "John Mastodon")
+        /// @johnPirtch@no-such.account
+        public static let account = L10n.tr("Localizable", "Widget.Hashtag.NotFound.Account", fallback: "@johnPirtch@no-such.account")
+        /// John Pirtch
+        public static let accountName = L10n.tr("Localizable", "Widget.Hashtag.NotFound.AccountName", fallback: "John Pirtch")
         /// Sorry, we couldn’t find any posts with the hashtag <a>#%@</a>. Please try a <a>#DifferentHashtag</a> or check the widget settings.
         public static func content(_ p1: Any) -> String {
           return L10n.tr("Localizable", "Widget.Hashtag.NotFound.Content", String(describing: p1), fallback: "Sorry, we couldn’t find any posts with the hashtag <a>#%@</a>. Please try a <a>#DifferentHashtag</a> or check the widget settings.")
         }
       }
       public enum Placeholder {
-        /// @johnMastodon@no-such.account
-        public static let account = L10n.tr("Localizable", "Widget.Hashtag.Placeholder.Account", fallback: "@johnMastodon@no-such.account")
-        /// John Mastodon
-        public static let accountName = L10n.tr("Localizable", "Widget.Hashtag.Placeholder.AccountName", fallback: "John Mastodon")
+        /// @johnPirtch@no-such.account
+        public static let account = L10n.tr("Localizable", "Widget.Hashtag.Placeholder.Account", fallback: "@johnPirtch@no-such.account")
+        /// John Pirtch
+        public static let accountName = L10n.tr("Localizable", "Widget.Hashtag.Placeholder.AccountName", fallback: "John Pirtch")
         /// This is how a post with a <a>#hashtag</a> would look. Pick whichever <a>#hashtag</a> you want in the widget settings.
         public static let content = L10n.tr("Localizable", "Widget.Hashtag.Placeholder.Content", fallback: "This is how a post with a <a>#hashtag</a> would look. Pick whichever <a>#hashtag</a> you want in the widget settings.")
       }
