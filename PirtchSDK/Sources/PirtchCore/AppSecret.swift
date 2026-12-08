@@ -34,11 +34,8 @@ public final class AppSecret {
     }()
     
     init() {
-        #if DEBUG
-        self.notificationEndpoint = "https://app.joinpirtch.org/relay-to/development"
-        #else
-        self.notificationEndpoint = "https://app.joinpirtch.org/relay-to/production"
-        #endif
+        // Configurable via Info.plist key PirtchPushRelayURL (default http://localhost).
+        self.notificationEndpoint = ExternalEndpoints.pushRelayURLString
     }
     
     public func register() {

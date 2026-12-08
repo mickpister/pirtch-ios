@@ -52,6 +52,11 @@
 	<dict>
 		<key>NSExceptionDomains</key>
 		<dict>
+			<key>localhost</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
 			<key>onion</key>
 			<dict>
 				<key>NSExceptionAllowsInsecureHTTPLoads</key>
@@ -61,6 +66,13 @@
 			</dict>
 		</dict>
 	</dict>
+	<!-- Configurable external endpoints (default http://localhost; empty disables the feature) -->
+	<key>PirtchDonationCampaignsAPIURL</key>
+	<string>http://localhost</string>
+	<key>PirtchDonationSponsorURL</key>
+	<string>http://localhost</string>
+	<key>PirtchPushRelayURL</key>
+	<string>http://localhost</string>
 	<key>NSUserActivityTypes</key>
 	<array>
 		<string>FollowersCountIntent</string>

@@ -2,6 +2,7 @@
 
 import SwiftUI
 import PirtchSDK
+import PirtchCommon
 import PirtchCore
 import PirtchLocalization
 import PirtchAsset
@@ -340,7 +341,7 @@ extension SettingsRow {
         case .makeDonation:
             return .makeDonation
         case .manageDonations:
-            return .openUrl(URL(string: "https://sponsor.joinpirtch.org/donate/manage"))
+            return .openUrl(URL(string: ExternalEndpoints.appendingPath("/donate/manage", to: ExternalEndpoints.donationSponsorURLString)))
         case .manageBetaFeatures:
             return .pushDestination(.betaFeatures)
         case .openFeedback:

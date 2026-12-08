@@ -118,10 +118,10 @@ public final class NotificationService {
 
 extension NotificationService {
     private func requestNotificationPermissionAndPerform(_ updateOperation: UpdateOperation) async throws {
-        // Remote (APNs) push is disabled (no Apple developer account, no push relay), so never
-        // prompt for notification permission or register a push subscription.
-        return
-        #if false
+        // Remote push is only available when a real push relay is configured
+        // (Info.plist key PirtchPushRelayURL). Otherwise skip quietly; in-app notifications
+        // keep working through polling/streaming.
+        guard ExternalEndpoints.isPushRelayConfigured else { return }
         let center = UNUserNotificationCenter.current()
         let granted = try await center.requestAuthorization(options: [.alert, .sound, .badge])
         if case .allAccounts = updateOperation {
@@ -147,7 +147,6 @@ extension NotificationService {
         case (false, _):
             break
         }
-        #endif
     }
 }
 

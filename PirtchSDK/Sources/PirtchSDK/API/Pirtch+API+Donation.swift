@@ -1,13 +1,15 @@
 // Copyright © 2024 Pirtch gGmbH. All rights reserved.
 
 import Foundation
+import PirtchCommon
 
 extension Pirtch.API {
 
     public static var donationsEndpoint: URL {
-        URL(
-            string: "https://api.joinpirtch.org/v1/donations/campaigns/active"
-        )!
+        // Configurable via Info.plist key PirtchDonationCampaignsAPIURL (default http://localhost).
+        let base = ExternalEndpoints.donationCampaignsAPIURLString
+        return URL(string: ExternalEndpoints.appendingPath("/v1/donations/campaigns/active", to: base))
+            ?? URL(string: "http://localhost/v1/donations/campaigns/active")!
     }
 
     public struct GetDonationCampaignsQuery: GetQuery {

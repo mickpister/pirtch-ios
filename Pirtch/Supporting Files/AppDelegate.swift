@@ -8,6 +8,7 @@
 import UIKit
 import UserNotifications
 import AVFoundation
+import PirtchCommon
 import PirtchCore
 import PirtchUI
 import PirtchSDK
@@ -33,10 +34,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         // Setup notification
         UNUserNotificationCenter.current().delegate = self
-        // Remote (APNs) push is disabled: it needs an Apple developer account, and the push relay
-        // (app.joinpirtch.org/relay-to) does not exist. In-app notifications still work via
-        // polling/streaming. registrationStatus stays `.registering`, so NotificationService
-        // never subscribes the account to a push endpoint.
+        // Only register for remote (APNs) push when a real push relay is configured
+        // (Info.plist key PirtchPushRelayURL; default http://localhost = disabled).
+        if ExternalEndpoints.isPushRelayConfigured {
+            application.registerForRemoteNotifications()
+        }
         
         // increase app process count
         var count = UserDefaults.shared.processCompletedCount

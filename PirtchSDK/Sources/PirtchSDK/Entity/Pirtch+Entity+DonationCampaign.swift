@@ -45,10 +45,6 @@ extension Pirtch.Entity {
         static public func isEligibleForDonationsBanner(
             domain: String, accountCreationDate: Date
         ) -> Bool {
-            // Donations are disabled: the donation campaign service (api.joinpirtch.org) does not exist.
-            return false
-
-            #if false
             guard
                 let minDateForDonations = Calendar.current.date(
                     byAdding: .day, value: -minDaysAccountAgeForDonations,
@@ -61,7 +57,6 @@ extension Pirtch.Entity {
                 && accountCreationDate < minDateForDonations
             let becauseTesting = domain == "staging.pirtch.social"
             return becauseOnOfficialServer || becauseTesting
-            #endif
         }
 
         static public func isEligibleForDonationsSettingsSection(domain: String)
