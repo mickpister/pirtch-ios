@@ -1,4 +1,4 @@
-// Copyright © 2026 Pirtch gGmbH. All rights reserved.
+// Copyright © 2026 Mastodon gGmbH. All rights reserved.
 import SwiftUI
 import PirtchSDK
 

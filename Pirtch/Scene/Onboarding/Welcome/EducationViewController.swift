@@ -1,4 +1,4 @@
-// Copyright © 2023 Pirtch gGmbH. All rights reserved.
+// Copyright © 2023 Mastodon gGmbH. All rights reserved.
 
 import UIKit
 import PirtchLocalization
