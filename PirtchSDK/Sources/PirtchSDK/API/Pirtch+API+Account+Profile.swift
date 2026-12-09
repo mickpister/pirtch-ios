@@ -23,7 +23,7 @@ extension Pirtch.API.Account {
     /// # Last Update
     ///   2026/03/13
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/profile/)
+    ///   [Document](https://docs.joinmastodon.org/methods/profile/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -88,7 +88,7 @@ extension Pirtch.API.Account {
     /// # Last Update
     ///   2026/03/05
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/#endorse)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/#endorse)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -122,7 +122,7 @@ extension Pirtch.API.Account {
     /// # Last Update
     ///   2026/03/05
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/#unendorse)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/#unendorse)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

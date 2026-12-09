@@ -27,7 +27,7 @@ extension Pirtch.API.App {
     /// # Last Update
     ///   2021/1/29
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/apps/)
+    ///   [Document](https://docs.joinmastodon.org/methods/apps/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -58,7 +58,7 @@ extension Pirtch.API.App {
     /// # Last Update
     ///   2021/1/29
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/apps/)
+    ///   [Document](https://docs.joinmastodon.org/methods/apps/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

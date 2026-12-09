@@ -23,7 +23,7 @@ extension Pirtch.API.Bookmarks {
     /// # Last Update
     ///   2022/7/28
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/bookmarks/)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/bookmarks/)
     /// - Parameters:
     ///   - domain: Pirtch instance domain. e.g. "example.com"
     ///   - session: `URLSession`
@@ -104,7 +104,7 @@ extension Pirtch.API.Bookmarks {
     /// # Last Update
     ///   2022/7/28
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/statuses/)
+    ///   [Document](https://docs.joinmastodon.org/methods/statuses/)
     /// - Parameters:
     ///   - domain: Pirtch instance domain. e.g. "example.com"
     ///   - statusID: Pirtch status id

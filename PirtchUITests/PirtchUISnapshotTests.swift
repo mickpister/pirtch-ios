@@ -128,10 +128,7 @@ extension PirtchUISnapshotTests {
 
     func testSnapshotThread() async throws {
         try await snapshot(name: "Thread") { app in
-            guard let threadID = ProcessInfo.processInfo.environment["thread_id"] else {
-                // No snapshot thread configured (e.g. CI): snapshot the current screen.
-                return
-            }
+            let threadID = ProcessInfo.processInfo.environment["thread_id"]!
             try await coordinateToThread(app: app, id: threadID)
             try await Task.sleep(nanoseconds: .second * 5)
         }
@@ -172,10 +169,7 @@ extension PirtchUISnapshotTests {
     
     func testSnapshotProfile() async throws {
         try await snapshot(name: "Profile") { app in
-            guard let profileID = ProcessInfo.processInfo.environment["profile_id"] else {
-                // No snapshot profile configured (e.g. CI): snapshot the current screen.
-                return
-            }
+            let profileID = ProcessInfo.processInfo.environment["profile_id"]!
             try await coordinateToProfile(app: app, id: profileID)
             try await Task.sleep(nanoseconds: .second * 5)
         }
@@ -217,7 +211,7 @@ extension PirtchUISnapshotTests {
     
     func testSnapshotServerRules() async throws {
         try await snapshot(name: "ServerRules") { app in
-            let domain = "mstdn.social"
+            let domain = "mastodon.social"
             try await coordinateToOnboarding(app: app, page: .serverRules(domain: domain))
             try await Task.sleep(nanoseconds: .second * 3)
         }
@@ -250,8 +244,7 @@ extension PirtchUISnapshotTests {
             } else if composeCollectionViewCell.waitForExistence(timeout: 5) {
                 composeCollectionViewCell.tap()
             } else {
-                // Not signed in (e.g. CI): snapshot the welcome screen.
-                return
+                XCTFail()
             }
             
             // type text
@@ -281,11 +274,14 @@ extension PirtchUISnapshotTests {
     
     // Please check the Documentation/Snapshot.md and run this test case in the command line
     func testSignInAccount() async throws {
-        guard let domain = ProcessInfo.processInfo.environment["login_domain"],
-              let email = ProcessInfo.processInfo.environment["login_email"],
-              let password = ProcessInfo.processInfo.environment["login_password"] else {
-            // Snapshot sign-in needs a real account (see Documentation/Snapshot.md); nothing to do without it.
-            return
+        guard let domain = ProcessInfo.processInfo.environment["login_domain"] else {
+            fatalError("env 'login_domain' missing")
+        }
+        guard let email = ProcessInfo.processInfo.environment["login_email"] else {
+            fatalError("env 'login_email' missing")
+        }
+        guard let password = ProcessInfo.processInfo.environment["login_password"] else {
+            fatalError("env 'login_password' missing")
         }
         try await signInApplication(
             domain: domain,
@@ -386,23 +382,14 @@ extension PirtchUISnapshotTests {
         
         func type(domain: String) async throws {
             // type domain
-            // The server picker uses a UISearchController, whose field is a search field.
-            var domainTextField = app.searchFields.firstMatch
-            if !domainTextField.waitForExistence(timeout: 5) {
-                domainTextField = app.textFields.firstMatch
-            }
+            let domainTextField = app.textFields.firstMatch
             XCTAssert(domainTextField.waitForExistence(timeout: 5))
             domainTextField.tap()
             
             // Skip system keyboard swipe input guide
             try await skipKeyboardSwipeInputGuide(app: app)
             domainTextField.typeText(domain)
-            let doneButton = XCUIApplication().keyboards.buttons["Done"].firstMatch
-            if doneButton.exists {
-                doneButton.tap()
-            } else if XCUIApplication().keyboards.buttons["Search"].firstMatch.exists {
-                XCUIApplication().keyboards.buttons["Search"].firstMatch.tap()
-            }
+            XCUIApplication().keyboards.buttons["Done"].firstMatch.tap()
         }
         
         switch page {
@@ -431,12 +418,7 @@ extension PirtchUISnapshotTests {
             continueButton.tap()
         case .serverRules(let domain):
             // Tap sign up button
-            // The welcome screen's sign-up entry is "Pick another server"
-            // (older builds labelled it "Get Started").
-            var signUpButton = app.buttons["Pick another server"].firstMatch
-            if !signUpButton.waitForExistence(timeout: 3) {
-                signUpButton = app.buttons["Get Started"].firstMatch
-            }
+            let signUpButton = app.buttons["Get Started"].firstMatch
             XCTAssert(signUpButton.waitForExistence(timeout: 3))
             signUpButton.tap()
             // type domain

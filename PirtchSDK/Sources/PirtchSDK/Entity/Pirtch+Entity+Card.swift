@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/28
     /// # Reference
-    ///  [Document](https://docs.joinpirtch.org/entities/card/)
+    ///  [Document](https://docs.joinmastodon.org/entities/card/)
     public struct Card: Codable, Sendable {
         // Base
         public let url: String

@@ -6,14 +6,14 @@ import Foundation
 /// `http://localhost` when the key is missing. An empty value disables the feature.
 ///
 /// Info.plist keys:
-///   - `PirtchDonationCampaignsAPIURL`  donation campaign API (was api.joinpirtch.org)
-///   - `PirtchDonationSponsorURL`       donation sponsor site (was sponsor.joinpirtch.org)
-///   - `PirtchPushRelayURL`             push notification relay (was app.joinpirtch.org/relay-to/...)
-///   - `PirtchAppWebsiteURL`            website sent when registering the OAuth app (was app.joinpirtch.org/ios)
-///   - `PirtchPrivacyPolicyURL`         app privacy policy shown during onboarding (was joinpirtch.org/ios/privacy)
-///   - `PirtchCommunityURL`             feedback / community forum (was community.joinpirtch.org)
-///   - `PirtchHelpURL`                  help / documentation site (was docs.joinpirtch.org)
-///   - `PirtchDefaultServer`            server suggested during onboarding (was pirtch.social); default `localhost`
+///   - `PirtchDonationCampaignsAPIURL`  donation campaign API (was api.joinmastodon.org)
+///   - `PirtchDonationSponsorURL`       donation sponsor site (was sponsor.joinmastodon.org)
+///   - `PirtchPushRelayURL`             push notification relay (was app.joinmastodon.org/relay-to/...)
+///   - `PirtchAppWebsiteURL`            website sent when registering the OAuth app (was app.joinmastodon.org/ios)
+///   - `PirtchPrivacyPolicyURL`         app privacy policy shown during onboarding (was joinmastodon.org/ios/privacy)
+///   - `PirtchCommunityURL`             feedback / community forum (was community.joinmastodon.org)
+///   - `PirtchHelpURL`                  help / documentation site (was docs.joinmastodon.org)
+///   - `PirtchDefaultServer`            server suggested during onboarding (was mastodon.social); default `localhost`
 ///   - `ExtServerDirectoryURL`          server directory API (live external service: api.joinmastodon.org)
 ///
 /// The values come from `Endpoints.xcconfig` (see `make configure-endpoints`). A value pointing at the

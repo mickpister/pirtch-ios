@@ -22,7 +22,7 @@ extension Pirtch.API.Marker {
     /// # Last Update
     ///   2025/02/24
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/markers/)
+    ///   [Document](https://docs.joinmastodon.org/methods/markers/)
     /// - Headers:
     ///   - authorization: Provide this header with Bearer <user_token> to gain authorized access to this API method.
     /// - Parameters:

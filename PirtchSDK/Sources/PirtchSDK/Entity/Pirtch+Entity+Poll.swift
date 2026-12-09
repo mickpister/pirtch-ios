@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/2/24
     /// # Reference
-    ///  [Document](https://docs.joinpirtch.org/entities/poll/)
+    ///  [Document](https://docs.joinmastodon.org/entities/poll/)
     public struct Poll: Codable, Sendable, Hashable {
         public typealias ID = String
         

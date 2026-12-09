@@ -23,7 +23,7 @@ extension Pirtch.API.Account {
     /// # Last Update
     ///   2021/4/1
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/#perform-actions-on-an-account/)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/#perform-actions-on-an-account/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -109,7 +109,7 @@ extension Pirtch.API.Account {
     /// # Last Update
     ///   2021/4/1
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -165,7 +165,7 @@ extension Pirtch.API.Account {
     /// # Last Update
     ///   2021/4/1
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -199,7 +199,7 @@ extension Pirtch.API.Account {
     /// # Last Update
     ///   2026/03/09
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/#remove_from_followers)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/#remove_from_followers)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -233,7 +233,7 @@ extension Pirtch.API.Account {
     /// # Last Update
     ///   2026/03/09
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/#note)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/#note)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -308,7 +308,7 @@ public extension Pirtch.API.Account {
     /// # Last Update
     ///   2021/4/1
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/blocks/)
+    ///   [Document](https://docs.joinmastodon.org/methods/blocks/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -374,7 +374,7 @@ extension Pirtch.API.Account {
     /// # Last Update
     ///   2021/4/1
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -419,7 +419,7 @@ extension Pirtch.API.Account {
     /// # Last Update
     ///   2021/4/1
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -488,7 +488,7 @@ extension Pirtch.API.Account {
     /// # Last Update
     ///   2021/4/1
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -533,7 +533,7 @@ extension Pirtch.API.Account {
     /// # Last Update
     ///   2021/4/1
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -580,7 +580,7 @@ extension Pirtch.API.Account {
        /// # Last Update
        ///   2021/4/1
        /// # Reference
-       ///   [Document](https://docs.joinpirtch.org/methods/accounts/)
+       ///   [Document](https://docs.joinmastodon.org/methods/accounts/)
        /// - Parameters:
        ///   - session: `URLSession`
        ///   - domain: Pirtch instance domain. e.g. "example.com"
