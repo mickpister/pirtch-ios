@@ -9,7 +9,7 @@ import UIKit
 import PirtchCore
 import PirtchSDK
 import PirtchLocalization
-import PirtchMeta
+import MastodonMeta
 
 extension AutoCompleteSection {
     
@@ -68,9 +68,9 @@ extension AutoCompleteSection {
     }
     
     private static func configureAccount(cell: AutoCompleteTableViewCell, account: Pirtch.Entity.Account) {
-        let pirtchContent = PirtchContent(content: account.displayNameWithFallback, emojis: account.emojiMeta)
+        let pirtchContent = MastodonContent(content: account.displayNameWithFallback, emojis: account.emojiMeta)
         do {
-            let metaContent = try PirtchMetaContent.convert(document: pirtchContent)
+            let metaContent = try MastodonMetaContent.convert(document: pirtchContent)
             cell.titleLabel.configure(content: metaContent)
         } catch {
             let metaContent = PlaintextMetaContent(string: account.displayNameWithFallback)

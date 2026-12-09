@@ -9,7 +9,7 @@ import UIKit
 import Combine
 import Meta
 import MetaTextKit
-import PirtchMeta
+import MastodonMeta
 import SwiftUI
 import PirtchCore
 import PirtchSDK
@@ -396,8 +396,8 @@ extension ComposeContentViewModel {
                 self.avatarURL = account.avatarImageURL()
 
                 do {
-                    let content = PirtchContent(content: account.displayNameWithFallback, emojis: account.emojis.asDictionary)
-                    let metaContent = try PirtchMetaContent.convert(document: content)
+                    let content = MastodonContent(content: account.displayNameWithFallback, emojis: account.emojis.asDictionary)
+                    let metaContent = try MastodonMetaContent.convert(document: content)
                     self.name = metaContent
                 } catch {
                     self.name = PlaintextMetaContent(string: account.displayNameWithFallback)

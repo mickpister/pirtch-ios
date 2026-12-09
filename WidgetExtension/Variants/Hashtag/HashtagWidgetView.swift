@@ -2,7 +2,7 @@
 
 import SwiftUI
 import MetaTextKit
-import PirtchMeta
+import MastodonMeta
 import PirtchLocalization
 
 struct HashtagWidgetView: View {
@@ -110,8 +110,8 @@ extension Text {
                                                         documentAttributes: nil) {
 
             // 2. let MetaTextKit do the rest
-            let content = PirtchContent(content: renderedString.string, emojis: [:])
-            attributedString = PirtchMetaContent.convert(text: content)
+            let content = MastodonContent(content: renderedString.string, emojis: [:])
+            attributedString = MastodonMetaContent.convert(text: content)
                 .attributedString(textColor: textColor, accentColor: accentColor, font: font)
         } else {
             // this is a fallback

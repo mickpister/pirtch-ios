@@ -7,7 +7,7 @@
 
 import UIKit
 import PirtchSDK
-import PirtchMeta
+import MastodonMeta
 import PirtchAsset
 import PirtchLocalization
 

@@ -1,7 +1,7 @@
 // Copyright © 2025 Mastodon gGmbH. All rights reserved.
 
 import PirtchSDK
-import PirtchMeta
+import MastodonMeta
 import SwiftUI
 import MastoParse
 import SDWebImage
@@ -147,7 +147,7 @@ extension PirtchContentView: View {
     }
 }
 
-func mapEmojiShortcodeToEmojis(_ emojis: PirtchContentView.Emojis) -> [PirtchContent.Shortcode: String] {
+func mapEmojiShortcodeToEmojis(_ emojis: PirtchContentView.Emojis) -> [MastodonContent.Shortcode: String] {
     return emojis.reduce(into: [:]) { partialResult, emoji in
         partialResult[emoji.shortcode] = emoji.staticURL
     }
