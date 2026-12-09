@@ -388,10 +388,18 @@ extension PirtchUISnapshotTests {
             // type domain
             // The server picker uses a UISearchController, whose field is a search field.
             var domainTextField = app.searchFields.firstMatch
-            if !domainTextField.waitForExistence(timeout: 5) {
+            if !domainTextField.waitForExistence(timeout: 10) {
+                // The navigation-bar search field collapses while the server list
+                // scrolls (hidesSearchBarWhenScrolling). Pull the list down to reveal it.
+                let serverList = app.tables.firstMatch
+                if serverList.exists {
+                    serverList.swipeDown()
+                }
+            }
+            if !domainTextField.waitForExistence(timeout: 10) {
                 domainTextField = app.textFields.firstMatch
             }
-            XCTAssert(domainTextField.waitForExistence(timeout: 5))
+            XCTAssert(domainTextField.waitForExistence(timeout: 10))
             domainTextField.tap()
             
             // Skip system keyboard swipe input guide

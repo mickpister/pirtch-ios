@@ -89,7 +89,7 @@ jobs:
             -destination "id=${{ steps.sim.outputs.id }}" \
             -derivedDataPath build/sim $SIGNING_FLAGS \
             -resultBundlePath build/tests.xcresult \
-            -retry-tests-on-failure -test-iterations 3 \
+            -retry-tests-on-failure -test-iterations 3 -test-repetition-relaunch-enabled YES \
             | tee test-run.log | tail -n 300
       - name: Build unsigned iOS app
         run: |
