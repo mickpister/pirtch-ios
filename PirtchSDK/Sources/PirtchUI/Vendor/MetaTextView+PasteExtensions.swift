@@ -14,7 +14,7 @@ extension MetaTextView {
         super.paste(sender)
         
         // fix #660
-        // https://github.com/mickpister/pirtch-ios/issues/660
+        // https://github.com/mastodon/mastodon-ios/issues/660
         var nextResponder = self.next;
         
         // Force the event to bubble through ALL responders

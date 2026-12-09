@@ -26797,7 +26797,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pirtcher %@"
+            "value" : "Signaler %@"
           }
         },
         "ga" : {
@@ -162696,7 +162696,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afficher les pirtchements de spam, de violations de règles et autres plaintes sur cette instance"
+            "value" : "Afficher les signalements de spam, de violations de règles et autres plaintes sur cette instance"
           }
         },
         "ga" : {
@@ -163007,7 +163007,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pirtchements"
+            "value" : "Signalements"
           }
         },
         "ga" : {
@@ -173925,7 +173925,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quelqu'un a pirtché %@."
+            "value" : "Quelqu'un a signalé %@."
           }
         },
         "ga" : {
@@ -174236,7 +174236,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quelqu'un a pirtché %@ pour violation des règles."
+            "value" : "Quelqu'un a signalé %@ pour violation des règles."
           }
         },
         "ga" : {
@@ -174547,7 +174547,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quelqu'un a pirtché %@ pour spam."
+            "value" : "Quelqu'un a signalé %@ pour spam."
           }
         },
         "ga" : {
@@ -175137,13 +175137,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Quelqu'un a pirtché %1$lld message de %2$@."
+                  "value" : "Quelqu'un a signalé %1$lld message de %2$@."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Quelqu'un a pirtché %1$lld messages de %2$@."
+                  "value" : "Quelqu'un a signalé %1$lld messages de %2$@."
                 }
               }
             }
@@ -176192,13 +176192,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Quelqu'un a pirtché %1$lld message de %2$@ pour violation des règles."
+                  "value" : "Quelqu'un a signalé %1$lld message de %2$@ pour violation des règles."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Quelqu'un a pirtché %1$lld messages de %2$@ pour violation des règles."
+                  "value" : "Quelqu'un a signalé %1$lld messages de %2$@ pour violation des règles."
                 }
               }
             }
@@ -177247,13 +177247,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Quelqu'un a pirtché %1$lld message de %2$@ pour spam."
+                  "value" : "Quelqu'un a signalé %1$lld message de %2$@ pour spam."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Quelqu'un a pirtché %1$lld messages de %2$@ pour spam."
+                  "value" : "Quelqu'un a signalé %1$lld messages de %2$@ pour spam."
                 }
               }
             }
@@ -182623,7 +182623,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pirtchement"
+            "value" : "Signalement"
           }
         },
         "ga" : {
@@ -230448,7 +230448,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Y a-t-il d’autres messages que vous aimeriez ajouter au pirtchement?"
+            "value" : "Y a-t-il d’autres messages que vous aimeriez ajouter au signalement?"
           }
         },
         "ga" : {
@@ -231070,7 +231070,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PIRTCHÉ"
+            "value" : "SIGNALÉ"
           }
         },
         "ga" : {
@@ -231381,7 +231381,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Merci de nous l’avoir pirtché, nous allons examiner cela."
+            "value" : "Merci de nous l’avoir signalé, nous allons examiner cela."
           }
         },
         "ga" : {
@@ -243199,7 +243199,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pirtcher %@"
+            "value" : "Signaler %@"
           }
         },
         "ga" : {
@@ -243510,7 +243510,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pirtchement"
+            "value" : "Signalement"
           }
         },
         "ga" : {
