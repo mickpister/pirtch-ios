@@ -35,7 +35,7 @@ extension Pirtch.API.Timeline {
     /// # Last Update
     ///   2021/2/19
     /// # Reference
-    ///   [Document](https://https://docs.joinpirtch.org/methods/timelines/)
+    ///   [Document](https://https://docs.joinmastodon.org/methods/timelines/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -69,7 +69,7 @@ extension Pirtch.API.Timeline {
     /// # Last Update
     ///   2021/3/3
     /// # Reference
-    ///   [Document](https://https://docs.joinpirtch.org/methods/timelines/)
+    ///   [Document](https://https://docs.joinmastodon.org/methods/timelines/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -103,7 +103,7 @@ extension Pirtch.API.Timeline {
     /// # Last Update
     ///   2021/3/29
     /// # Reference
-    ///   [Document](https://https://docs.joinpirtch.org/methods/timelines/)
+    ///   [Document](https://https://docs.joinmastodon.org/methods/timelines/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

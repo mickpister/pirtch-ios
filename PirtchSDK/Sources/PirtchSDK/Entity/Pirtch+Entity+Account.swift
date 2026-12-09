@@ -17,7 +17,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2026/03/12
     /// # Reference
-    ///  [Document](https://docs.joinpirtch.org/entities/account/)
+    ///  [Document](https://docs.joinmastodon.org/entities/account/)
     public final class Account: Sendable {
         public typealias ID = String
 
@@ -365,7 +365,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2026/03/13
     /// # Reference
-    ///  [Document](https://docs.joinpirtch.org/??)
+    ///  [Document](https://docs.joinmastodon.org/??)
     public final class Profile: Sendable {
         public typealias ID = String
         

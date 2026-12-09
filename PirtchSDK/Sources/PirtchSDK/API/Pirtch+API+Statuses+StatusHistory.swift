@@ -45,7 +45,7 @@ extension Pirtch.API.Statuses {
     /// # Last Update
     ///
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/statuses/#history)
+    ///   [Document](https://docs.joinmastodon.org/methods/statuses/#history)
     ///
     /// - Parameters:
     ///   - session: `URLSession`
@@ -79,7 +79,7 @@ extension Pirtch.API.Statuses {
     /// # Last Update
     ///   2021/3/18
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/statuses/#edit)
+    ///   [Document](https://docs.joinmastodon.org/methods/statuses/#edit)
     ///
     /// - Parameters:
     ///   - statusID: ID of the status that is to be edited

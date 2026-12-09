@@ -27,7 +27,7 @@ jobs:
       SIGNING_FLAGS: CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=
     steps:
       - name: Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Setup Build Environment
         run: exec ./.github/scripts/setup.sh
       - name: Select required Xcode version
@@ -89,13 +89,13 @@ jobs:
           cp -R "$APP" ipa/Payload/
           (cd ipa && zip -qry ../Pirtch-unsigned.ipa Payload)
       - name: Upload unsigned .ipa
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: Pirtch-unsigned-ipa
           path: Pirtch-unsigned.ipa
       - name: Upload build logs
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: build-logs
           path: |

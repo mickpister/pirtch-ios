@@ -18,8 +18,8 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2025/08/11
     /// # Reference
-    ///  [Document](https://docs.joinpirtch.org/entities/Quote/)
-    ///  [Document](https://docs.joinpirtch.org/entities/ShallowQuote/)
+    ///  [Document](https://docs.joinmastodon.org/entities/Quote/)
+    ///  [Document](https://docs.joinmastodon.org/entities/ShallowQuote/)
     public final class Quote: Codable, Sendable {
         public let state: AcceptanceState
         public let quotedStatusID: String? // if ShallowQuote, we will only get the id

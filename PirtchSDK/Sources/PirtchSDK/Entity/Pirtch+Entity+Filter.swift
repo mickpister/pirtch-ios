@@ -45,7 +45,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2024/11/25
     /// # Reference
-    ///  [Document](https://docs.joinpirtch.org/entities/filter/)
+    ///  [Document](https://docs.joinmastodon.org/entities/filter/)
     public struct FilterV2: Codable, Sendable {
         
         public struct FilterKeyword: Codable, Sendable {

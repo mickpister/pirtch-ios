@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/28
     /// # Reference
-    ///  [Document](https://docs.joinpirtch.org/entities/emoji/)
+    ///  [Document](https://docs.joinmastodon.org/entities/emoji/)
     public struct Emoji: Codable, Sendable, Hashable {
         public let shortcode: String
         public let url: String

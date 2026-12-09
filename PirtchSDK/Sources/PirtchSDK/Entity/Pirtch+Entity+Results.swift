@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/29
     /// # Reference
-    ///  [Document](https://docs.joinpirtch.org/entities/results/)
+    ///  [Document](https://docs.joinmastodon.org/entities/results/)
     public struct Results: Codable {
         public let accounts: [Account]
         public let statuses: [Status]
@@ -31,7 +31,7 @@ extension Pirtch.Entity.V2 {
     /// # Last Update
     ///   2021/1/29
     /// # Reference
-    ///  [Document](https://docs.joinpirtch.org/entities/results/)
+    ///  [Document](https://docs.joinmastodon.org/entities/results/)
     public struct Results: Codable {
         public let accounts: [Pirtch.Entity.Account]
         public let statuses: [Pirtch.Entity.Status]

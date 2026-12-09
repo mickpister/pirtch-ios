@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/1/28
     /// # Reference
-    ///  [Document](https://docs.joinpirtch.org/entities/history/)
+    ///  [Document](https://docs.joinmastodon.org/entities/history/)
     public struct History: Hashable, Codable, Sendable {
         /// UNIX timestamp on midnight of the given day
         public let day: Date
