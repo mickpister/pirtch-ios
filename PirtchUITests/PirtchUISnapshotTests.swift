@@ -217,7 +217,7 @@ extension PirtchUISnapshotTests {
     
     func testSnapshotServerRules() async throws {
         try await snapshot(name: "ServerRules") { app in
-            let domain = "pirtch.social"
+            let domain = "mstdn.social"
             try await coordinateToOnboarding(app: app, page: .serverRules(domain: domain))
             try await Task.sleep(nanoseconds: .second * 3)
         }
@@ -386,14 +386,23 @@ extension PirtchUISnapshotTests {
         
         func type(domain: String) async throws {
             // type domain
-            let domainTextField = app.textFields.firstMatch
+            // The server picker uses a UISearchController, whose field is a search field.
+            var domainTextField = app.searchFields.firstMatch
+            if !domainTextField.waitForExistence(timeout: 5) {
+                domainTextField = app.textFields.firstMatch
+            }
             XCTAssert(domainTextField.waitForExistence(timeout: 5))
             domainTextField.tap()
             
             // Skip system keyboard swipe input guide
             try await skipKeyboardSwipeInputGuide(app: app)
             domainTextField.typeText(domain)
-            XCUIApplication().keyboards.buttons["Done"].firstMatch.tap()
+            let doneButton = XCUIApplication().keyboards.buttons["Done"].firstMatch
+            if doneButton.exists {
+                doneButton.tap()
+            } else if XCUIApplication().keyboards.buttons["Search"].firstMatch.exists {
+                XCUIApplication().keyboards.buttons["Search"].firstMatch.tap()
+            }
         }
         
         switch page {
