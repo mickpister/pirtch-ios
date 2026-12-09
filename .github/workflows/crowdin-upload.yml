@@ -22,7 +22,7 @@ jobs:
     steps:
       - name: Checkout
         if: env.CROWDIN_PERSONAL_TOKEN != ''
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: crowdin action
         if: env.CROWDIN_PERSONAL_TOKEN != ''
