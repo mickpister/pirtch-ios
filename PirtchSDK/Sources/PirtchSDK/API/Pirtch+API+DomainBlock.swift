@@ -17,7 +17,7 @@ extension Pirtch.API.DomainBlock {
     ///
     /// - Since: 1.4.0
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/domain_blocks/)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/domain_blocks/)
     /// - Parameters:
     ///   - domain: Pirtch instance domain. e.g. "example.com"
     ///   - session: `URLSession`
@@ -44,7 +44,7 @@ extension Pirtch.API.DomainBlock {
     ///
     /// - Since: 1.4.0
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/domain_blocks/)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/domain_blocks/)
     /// - Parameters:
     ///   - domain: Pirtch instance domain. e.g. "example.com"
     ///   - session: `URLSession`
@@ -75,7 +75,7 @@ extension Pirtch.API.DomainBlock {
     ///
     /// - Since: 1.4.0
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/domain_blocks/)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/domain_blocks/)
     /// - Parameters:
     ///   - domain: Pirtch instance domain. e.g. "example.com"
     ///   - session: `URLSession`

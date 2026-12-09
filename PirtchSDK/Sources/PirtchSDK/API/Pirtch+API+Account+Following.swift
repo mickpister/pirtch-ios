@@ -31,7 +31,7 @@ extension Pirtch.API.Account {
     /// - Since: 0.0.0
     /// - Version: 3.4.1
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -66,7 +66,7 @@ extension Pirtch.API.Account {
     /// - Since: 4.4.0
     /// - Version: 4.4.0
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/#endorsements)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/#endorsements)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

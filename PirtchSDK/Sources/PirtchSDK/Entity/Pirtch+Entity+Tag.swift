@@ -15,7 +15,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2022/11/22
     /// # Reference
-    ///  [Document](https://docs.joinpirtch.org/entities/tag/)
+    ///  [Document](https://docs.joinmastodon.org/entities/tag/)
     public struct Tag: Hashable, Codable, Sendable {
         
         // Base

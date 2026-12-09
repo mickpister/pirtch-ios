@@ -19,7 +19,7 @@ extension Pirtch.API.Preferences {
     ///
     /// Since: 2.8.0
     /// #Reference
-    /// [Document] (https://docs.joinpirtch.org/methods/preferences/)
+    /// [Document] (https://docs.joinmastodon.org/methods/preferences/)
     /// - Headers:
     ///    - authorization: user token
     /// - Returns: `Preferences`

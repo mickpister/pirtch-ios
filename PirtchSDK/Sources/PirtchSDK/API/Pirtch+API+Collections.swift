@@ -29,7 +29,7 @@ extension Pirtch.API.Collections {
     /// # Last Update
     ///   2026/04/29
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/) // not yet documented
+    ///   [Document](https://docs.joinmastodon.org/methods/) // not yet documented
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -62,7 +62,7 @@ extension Pirtch.API.Collections {
     /// # Last Update
     ///   2026/11/16
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/collections/#get_collection)
+    ///   [Document](https://docs.joinmastodon.org/methods/collections/#get_collection)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -153,7 +153,7 @@ extension Pirtch.API.Collections {
     /// - Version: 4.6.0
     /// # Last Update
     ///  2026/11/12
-    /// # [Document](https://docs.joinpirtch.org/methods/collections/#create)
+    /// # [Document](https://docs.joinmastodon.org/methods/collections/#create)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain
@@ -224,7 +224,7 @@ extension Pirtch.API.Collections {
     /// - Version: 4.6.0
     /// # Last Update
     ///  2026/11/16
-    /// # [Document](https://docs.joinpirtch.org/methods/collections/#update_collection)
+    /// # [Document](https://docs.joinmastodon.org/methods/collections/#update_collection)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain
@@ -271,7 +271,7 @@ extension Pirtch.API.Collections {
     /// - Version: 4.6.0
     /// # Last Update
     ///  2026/11/16
-    /// # [Document](https://docs.joinpirtch.org/methods/collections/#add_account)
+    /// # [Document](https://docs.joinmastodon.org/methods/collections/#add_account)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain
@@ -302,7 +302,7 @@ extension Pirtch.API.Collections {
     /// - Version: 4.6.0
     /// # Last Update
     ///  2026/11/16
-    /// # [Document](https://docs.joinpirtch.org/methods/collections/#remove_account)
+    /// # [Document](https://docs.joinmastodon.org/methods/collections/#remove_account)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain
@@ -331,7 +331,7 @@ extension Pirtch.API.Collections {
     /// - Version: 4.6.0
     /// # Last Update
     ///  2026/11/18
-    /// # [Document](https://docs.joinpirtch.org/methods/collections/#delete_collection)
+    /// # [Document](https://docs.joinmastodon.org/methods/collections/#delete_collection)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain

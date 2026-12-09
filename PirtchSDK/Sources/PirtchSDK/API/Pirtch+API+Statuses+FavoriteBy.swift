@@ -26,7 +26,7 @@ extension Pirtch.API.Statuses {
     /// # Last Update
     ///   2022/5/17
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/statuses/)
+    ///   [Document](https://docs.joinmastodon.org/methods/statuses/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

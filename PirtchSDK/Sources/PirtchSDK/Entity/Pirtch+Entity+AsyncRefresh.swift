@@ -24,7 +24,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2025/11/24
     /// # Reference
-    ///  [Document](https://docs.joinpirtch.org/entities/AsyncRefresh/)
+    ///  [Document](https://docs.joinmastodon.org/entities/AsyncRefresh/)
     public struct AsyncRefresh: Codable {
         public let id: String
         public let status: Status

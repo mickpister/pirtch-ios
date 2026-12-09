@@ -21,7 +21,7 @@ extension Pirtch.API.Trends {
     /// Version history:
     /// 3.0.0 - added
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/instance/trends/)
+    ///   [Document](https://docs.joinmastodon.org/methods/instance/trends/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -80,7 +80,7 @@ extension Pirtch.API.Trends {
     /// Version history:
     /// 3.?.?
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/instance/trends/)
+    ///   [Document](https://docs.joinmastodon.org/methods/instance/trends/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -146,7 +146,7 @@ extension Pirtch.API.Trends {
     /// Version history:
     /// 3.?.?
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/instance/trends/)
+    ///   [Document](https://docs.joinmastodon.org/methods/instance/trends/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

@@ -12,7 +12,7 @@ extension Pirtch.Entity {
     ///
     /// - Since: 4.6.0
     /// # Reference
-    /// [Document](https://docs.joinpirtch.org/entities/FeatureApproval/)
+    /// [Document](https://docs.joinmastodon.org/entities/FeatureApproval/)
     public struct FeatureApproval: Codable, Sendable, Hashable {
         public let automatic: [FeatureApprovalPolicy]
         public let manual: [FeatureApprovalPolicy]

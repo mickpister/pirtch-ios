@@ -22,7 +22,7 @@ extension Pirtch.API.V2.Search {
     /// 2.8.0 - add type, limit, offset, min_id, max_id, account_id
     /// 3.0.0 - add exclude_unreviewed param
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/search/)
+    ///   [Document](https://docs.joinmastodon.org/methods/search/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

@@ -20,7 +20,7 @@ extension Pirtch.API.Reports {
     /// 1.1 - added
     /// 2.3.0 - add forward parameter
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/reports/)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/reports/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
