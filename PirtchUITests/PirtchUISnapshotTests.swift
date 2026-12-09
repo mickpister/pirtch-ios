@@ -462,11 +462,19 @@ extension PirtchUISnapshotTests {
     }
 
     private func skipKeyboardSwipeInputGuide(app: XCUIApplication) async throws {
-        let swipeInputLabel = app.staticTexts["Speed up your typing by sliding your finger across the letters to compose a word."].firstMatch
+        // CI marks the keyboard first-use intros as shown on the simulator
+        // (com.apple.keyboard.preferences), so this is normally a no-op.
+        // Query inside the keyboard only: an app-wide staticTexts query on the
+        // server list can time out while evaluating the UI hierarchy.
         try await Task.sleep(nanoseconds: .second * 3)
+        let keyboard = app.keyboards.firstMatch
+        guard keyboard.exists else { return }
+        let swipeInputLabel = keyboard.staticTexts["Speed up your typing by sliding your finger across the letters to compose a word."].firstMatch
         guard swipeInputLabel.exists else { return }
-        let continueButton = app.buttons["Continue"]
-        continueButton.tap()
+        let continueButton = keyboard.buttons["Continue"].firstMatch
+        if continueButton.exists {
+            continueButton.tap()
+        }
     }
     
 }

@@ -59,6 +59,22 @@ jobs:
           ')
           echo "Simulator: $ID"
           echo "id=$ID" >> "$GITHUB_OUTPUT"
+      - name: Prepare simulator (mark keyboard intros as shown)
+        # A fresh simulator covers the keyboard with the swipe-typing intro
+        # ("Speed up your typing by sliding your finger...") the first time a text
+        # field is focused, which makes the UI snapshot tests time out evaluating
+        # UI queries. Mark the keyboard first-use intros as already shown.
+        run: |
+          ID="${{ steps.sim.outputs.id }}"
+          xcrun simctl boot "$ID" || true
+          xcrun simctl bootstatus "$ID" -b
+          for KEY in DidShowContinuousPathIntroduction DidShowGestureKeyboardIntroduction \
+                     UIKeyboardDidShowInternationalInfoIntroduction KeyboardDidShowProductivityTutorial \
+                     DidShowInlineCompletionEducationTip KeyboardDidShowGenmojiTip \
+                     MultilingualKeyboardTip MultilingualSettingTip; do
+            xcrun simctl spawn "$ID" defaults write com.apple.keyboard.preferences "$KEY" -bool true || echo "warning: could not set $KEY"
+          done
+          xcrun simctl spawn "$ID" defaults read com.apple.keyboard.preferences || true
       - name: Build tests (simulator, unsigned)
         run: |
           set -o pipefail
@@ -73,6 +89,7 @@ jobs:
             -destination "id=${{ steps.sim.outputs.id }}" \
             -derivedDataPath build/sim $SIGNING_FLAGS \
             -resultBundlePath build/tests.xcresult \
+            -retry-tests-on-failure -test-iterations 3 \
             | tee test-run.log | tail -n 300
       - name: Build unsigned iOS app
         run: |
