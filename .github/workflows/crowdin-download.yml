@@ -11,14 +11,17 @@ permissions:
 jobs:
   download-translations:
     runs-on: ubuntu-latest
-    if: github.repository == 'mastodon/mastodon-ios'
+    env:
+      CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
 
     steps:
       - name: Checkout
+        if: env.CROWDIN_PERSONAL_TOKEN != ''
         uses: actions/checkout@v4
 
       # Download the translation files from Crowdin
       - name: crowdin action
+        if: env.CROWDIN_PERSONAL_TOKEN != ''
         uses: crowdin/github-action@v2
         with:
           upload_sources: false
@@ -26,10 +29,8 @@ jobs:
           download_translations: true
           crowdin_branch_name: develop
           push_translations: true
-          create_pull_request: true
-          localization_branch_name: i18n/crowdin/translations
-          pull_request_labels: i18n
-          pull_request_base_branch_name: develop
+          create_pull_request: false
+          localization_branch_name: develop
         env:
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN_BOT }}
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN_BOT || secrets.GITHUB_TOKEN }}

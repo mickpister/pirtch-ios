@@ -1,0 +1,108 @@
+// Copyright © 2025 Mastodon gGmbH. All rights reserved.
+
+import SwiftUI
+import PirtchAsset
+import PirtchLocalization
+
+enum SocialContextHeader {
+    case mention(isPrivate: Bool)
+    case reply(to: String, isPrivate: Bool, isNotification: Bool, emojis: PirtchContentView.Emojis)
+    case boosted(by: String, emojis: PirtchContentView.Emojis)
+    case quoted(by: String, emojis: PirtchContentView.Emojis)
+    //case pinned
+    
+    var isPrivate: Bool {
+        switch self {
+        case .mention(let isPrivate), .reply(_, let isPrivate, _, _):
+            return isPrivate
+        default:
+            return false
+        }
+    }
+    
+    @ViewBuilder var icon: some View {
+        switch self {
+        case .mention:
+            Image(systemName: "at")
+        case .reply:
+            PostAction.reply.icon(filled: false)
+        case .boosted:
+            PostAction.boost.icon(filled: false)
+        case .quoted:
+            Image(systemName: "quote.opening")
+        }
+    }
+    
+    var text: String {
+        switch self {
+        case .mention(let isPrivate):
+            return isPrivate ? L10n.Common.Controls.Status.privateMention : L10n.Common.Controls.Status.mention
+        case .reply(let originalPoster, let isPrivate, let isNotification, _):
+            switch (isPrivate, isNotification) {
+            case (true, _):
+                return L10n.Common.Controls.Status.privateReply
+            case (false, true):
+                return L10n.Common.Controls.Status.reply
+            case (false, false):
+                return L10n.Common.Controls.Status.userRepliedTo(originalPoster)
+            }
+        case .boosted(let booster, _):
+            return L10n.Common.Controls.Status.userReblogged(booster)
+        case .quoted(let quoter, _):
+                   return L10n.Scene.Notification.GroupedNotificationDescription.singleNameQuoted(quoter)
+        }
+    }
+    
+    var emojis: PirtchContentView.Emojis {
+        switch self {
+        case .boosted(_, let emojis):
+            return emojis
+        case .mention:
+            return PirtchContentView.Emojis()
+        case .reply(_, _, _, let emojis):
+            return emojis
+        case .quoted(_, let emojis):
+             return emojis
+
+        }
+    }
+    
+    var color: Color {
+        switch self {
+        case .mention(true), .reply(_, true, _, _):  // isPrivate
+            return Asset.Colors.accent.swiftUIColor
+        default:
+            return .secondary
+        }
+    }
+    
+    var uiColor: UIColor {
+        switch self {
+        case .mention(true), .reply(_, true, _, _):  // isPrivate
+            return Asset.Colors.accent.color
+        default:
+            return .secondaryLabel
+        }
+    }
+}
+
+let socialContextHeaderHeight: CGFloat = 20
+
+extension SocialContextHeader: View {
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: spacingBetweenGutterAndContent) {
+            icon
+                .font(.footnote)
+                .bold()
+                .foregroundStyle(color)
+                .frame(height: socialContextHeaderHeight)
+            
+            PirtchContentView.header(html: text, emojis: emojis, style: .socialContext(isPrivate: isPrivate))
+                .frame(height: socialContextHeaderHeight)
+                .alignmentGuide(.gutterAlign) { d in
+                    return d[HorizontalAlignment.leading]
+                }
+        }
+    }
+}
+

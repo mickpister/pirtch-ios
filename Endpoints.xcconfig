@@ -1,0 +1,15 @@
+// Pirtch endpoints. Edit with `make configure-endpoints` (see README, "Configuring endpoints").
+// Xcode treats "//" as a comment in .xcconfig files, so URLs are written as "https:/$()/host".
+//
+// PIRTCH_* : hosts the upstream project ran that Pirtch does not have. They default to localhost,
+//            which means "not configured": the feature is hidden or skipped until a real address is set.
+// EXT_*    : live third-party services; they keep their real values and can be pointed elsewhere.
+PIRTCH_DONATION_CAMPAIGNS_API_URL=http:/$()/localhost
+PIRTCH_DONATION_SPONSOR_URL=http:/$()/localhost
+PIRTCH_PUSH_RELAY_URL=http:/$()/localhost
+PIRTCH_APP_WEBSITE_URL=http:/$()/localhost
+PIRTCH_PRIVACY_POLICY_URL=http:/$()/localhost
+PIRTCH_COMMUNITY_URL=http:/$()/localhost
+PIRTCH_HELP_URL=http:/$()/localhost
+PIRTCH_DEFAULT_SERVER=localhost
+EXT_SERVER_DIRECTORY_URL=https:/$()/api.joinmastodon.org/

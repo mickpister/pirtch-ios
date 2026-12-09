@@ -50,7 +50,7 @@ bundle install
 xed .
 ```
 
-The app requires the `App Group` capability. To make sure it works for your developer membership. Please check [AppSecret.swift](../MastodonSDK/Sources/MastodonCore/AppSecret.swift) file and set another unique `groupID` and update `App Group` settings.
+The app requires the `App Group` capability. To make sure it works for your developer membership. Please check [AppSecret.swift](../PirtchSDK/Sources/PirtchCore/AppSecret.swift) file and set another unique `groupID` and update `App Group` settings.
 
 #### Push Notification (Optional)
 
@@ -64,10 +64,10 @@ Please check and set the `notification.Topic` to the app BundleID in [toot-relay
 
 ## Start
 
-1. Open `Mastodon.xcodeproj`
+1. Open `Pirtch.xcodeproj`
 2. Wait for the Swift Package Dependencies to be resolved.
 2. Check the signing settings make sure to choose a team. [More info…](https://help.apple.com/xcode/mac/current/#/dev23aab79b4)
-3. Select `Mastodon` scheme and device then run it. (Command + R)
+3. Select `Pirtch` scheme and device then run it. (Command + R)
 
 ## What's next
 

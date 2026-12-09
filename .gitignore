@@ -101,7 +101,7 @@ iOSInjectionProject/
 Packages
 xcuserdata
 *.xcodeproj
-!Mastodon.xcodeproj
+!Pirtch.xcodeproj
 
 
 ### Xcode ###
@@ -115,10 +115,10 @@ xcuserdata
 /*.gcno
 
 ### Xcode Patch ###
-Mastodon.xcodeproj/*
-!Mastodon.xcodeproj/project.pbxproj
-!Mastodon.xcodeproj/xcshareddata/
-!Mastodon.xcworkspace/contents.xcworkspacedata
+Pirtch.xcodeproj/*
+!Pirtch.xcodeproj/project.pbxproj
+!Pirtch.xcodeproj/xcshareddata/
+!Pirtch.xcworkspace/contents.xcworkspacedata
 **/xcshareddata/WorkspaceSettings.xcsettings
 
 # End of https://www.toptal.com/developers/gitignore/api/swift,swiftpm,xcode,cocoapods

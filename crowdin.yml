@@ -5,18 +5,18 @@ project_id: "467866"
 
 preserve_hierarchy: true
 files:
-  - source: "/MastodonSDK/Sources/MastodonLocalization/Resources/*.xcstrings"
-    translation: "/MastodonSDK/Sources/MastodonLocalization/Resources/%file_name%.xcstrings"
+  - source: "/PirtchSDK/Sources/PirtchLocalization/Resources/*.xcstrings"
+    translation: "/PirtchSDK/Sources/PirtchLocalization/Resources/%file_name%.xcstrings"
     multilingual: true
 
-  - source: "/Mastodon/Resources/InfoPlist.xcstrings"
-    translation: "/Mastodon/Resources/InfoPlist.xcstrings"
+  - source: "/Pirtch/Resources/InfoPlist.xcstrings"
+    translation: "/Pirtch/Resources/InfoPlist.xcstrings"
     multilingual: true
     
-  #- source: "/MastodonIntent/en.lproj/Intents.strings"
+  #- source: "/PirtchIntent/en.lproj/Intents.strings"
   #  translation: "/Localization/StringsConvertor/Intents/input/%osx_code%/%original_file_name%"
 
-  #- source: "/MastodonIntent/en.lproj/Intents.stringsdict"
+  #- source: "/PirtchIntent/en.lproj/Intents.stringsdict"
   #  translation: "/Localization/StringsConvertor/Intents/input/%osx_code%/%original_file_name%"
 
   #- source: "/Localization/ios-infoPlist.json"

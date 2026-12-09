@@ -12,24 +12,92 @@ on:
   pull_request:
     branches:
       - develop
+  workflow_dispatch:
 
-# macOS environments: https://github.com/actions/virtual-environments/tree/main/images/macos
+# macOS environments: https://github.com/actions/runner-images/tree/main/images/macos
+# No Apple developer certificate, App Store or signing secrets are used.
+# Builds are unsigned (CODE_SIGNING_ALLOWED=NO) and can be sideloaded.
 
 jobs:
   build:
     name: CI build
     runs-on: xcode-27
+    timeout-minutes: 90
+    env:
+      SIGNING_FLAGS: CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=
     steps:
       - name: Repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
       - name: Setup Build Environment
-        env:
-          NotificationEndpointDebug: ${{ secrets.NotificationEndpointDebug }}
-          NotificationEndpointRelease: ${{ secrets.NotificationEndpointRelease }}
         run: exec ./.github/scripts/setup.sh
       - name: Select required Xcode version
         run: sudo xcode-select -switch /Applications/Xcode_27.1.app
-      - name: Build App
-        run: bundle exec fastlane ios build_only
-      - name: Build Tests
-        run: bundle exec fastlane ios build_tests
+      - name: Resolve packages
+        run: xcodebuild -resolvePackageDependencies -project Pirtch.xcodeproj -scheme Pirtch
+      - name: Build App (simulator)
+        run: |
+          set -o pipefail
+          xcodebuild build -project Pirtch.xcodeproj -scheme Pirtch \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/sim $SIGNING_FLAGS \
+            | tee build-sim.log | tail -n 200
+      - name: Choose simulator
+        id: sim
+        run: |
+          ID=$(xcrun simctl list devices available --json | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          cands=[]
+          for runtime,devs in d.items():
+              if "iOS" not in runtime: continue
+              for dev in devs:
+                  if dev.get("isAvailable"):
+                      cands.append((dev["name"], dev["udid"]))
+          prefer=["iPhone 18 Pro","iPhone 17","iPhone Duo"]
+          cands.sort(key=lambda c: (prefer.index(c[0]) if c[0] in prefer else 99))
+          print(cands[0][1])
+          ')
+          echo "Simulator: $ID"
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+      - name: Build tests (simulator, unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project Pirtch.xcodeproj -scheme Pirtch \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath build/sim $SIGNING_FLAGS \
+            | tee build-tests.log | tail -n 200
+      - name: Run tests (simulator)
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project Pirtch.xcodeproj -scheme Pirtch \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath build/sim $SIGNING_FLAGS \
+            -resultBundlePath build/tests.xcresult \
+            | tee test-run.log | tail -n 300
+      - name: Build unsigned iOS app
+        run: |
+          set -o pipefail
+          xcodebuild build -project Pirtch.xcodeproj -scheme Pirtch \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build/device $SIGNING_FLAGS \
+            | tee build-device.log | tail -n 200
+      - name: Package unsigned .ipa
+        run: |
+          APP=$(find build/device/Build/Products -maxdepth 2 -name 'Pirtch.app' | head -n 1)
+          test -d "$APP"
+          mkdir -p ipa/Payload
+          cp -R "$APP" ipa/Payload/
+          (cd ipa && zip -qry ../Pirtch-unsigned.ipa Payload)
+      - name: Upload unsigned .ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pirtch-unsigned-ipa
+          path: Pirtch-unsigned.ipa
+      - name: Upload build logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            build-*.log
+            test-run.log

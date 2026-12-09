@@ -1,0 +1,36 @@
+//
+//  ReportSupplementaryViewModel+Diffable.swift
+//  Pirtch
+//
+//  Created by MainasuK on 2022-2-7.
+//
+
+import UIKit
+import Combine
+import PirtchAsset
+import PirtchLocalization
+
+extension ReportSupplementaryViewModel {
+    
+    static let reportItemHeaderContext = ReportItem.HeaderContext(
+        primaryLabelText: L10n.Scene.Report.StepFour.isThereAnythingElseWeShouldKnow,
+        secondaryLabelText: L10n.Scene.Report.StepFour.step4Of4
+    )
+    
+    @MainActor
+    func setupDiffableDataSource(
+        tableView: UITableView
+    ) {
+        diffableDataSource = ReportSection.diffableDataSource(
+            tableView: tableView,
+            statusRowSupport: nil
+        )
+
+        var snapshot = NSDiffableDataSourceSnapshot<ReportSection, ReportItem>()
+        snapshot.appendSections([.main])
+        snapshot.appendItems([.header(context: ReportSupplementaryViewModel.reportItemHeaderContext)], toSection: .main)
+        snapshot.appendItems([.comment(context: commentContext)], toSection: .main)
+        
+        diffableDataSource?.apply(snapshot, animatingDifferences: false)
+    }
+}
