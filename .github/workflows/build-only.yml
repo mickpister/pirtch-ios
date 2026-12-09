@@ -27,7 +27,7 @@ jobs:
       SIGNING_FLAGS: CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=
     steps:
       - name: Repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Setup Build Environment
         run: exec ./.github/scripts/setup.sh
       - name: Select required Xcode version
@@ -67,12 +67,19 @@ jobs:
             -derivedDataPath build/sim $SIGNING_FLAGS \
             | tee build-tests.log | tail -n 200
       - name: Run tests (simulator)
+        # PirtchUISnapshotTests are the App Store screenshot generator
+        # (AppStoreSnapshotTestPlan, Documentation/Snapshot.md): they drive live
+        # servers and need a real account via env (login_domain/login_email/...).
+        # Upstream mastodon-ios CI never executes them (fastlane build_tests =
+        # build_for_testing only). They are still compiled in "Build tests";
+        # all unit tests (PirtchTests) and the PirtchUITests smoke test run here.
         run: |
           set -o pipefail
           xcodebuild test-without-building -project Pirtch.xcodeproj -scheme Pirtch \
             -destination "id=${{ steps.sim.outputs.id }}" \
             -derivedDataPath build/sim $SIGNING_FLAGS \
             -resultBundlePath build/tests.xcresult \
+            -skip-testing:PirtchUITests/PirtchUISnapshotTests \
             | tee test-run.log | tail -n 300
       - name: Build unsigned iOS app
         run: |
@@ -89,13 +96,13 @@ jobs:
           cp -R "$APP" ipa/Payload/
           (cd ipa && zip -qry ../Pirtch-unsigned.ipa Payload)
       - name: Upload unsigned .ipa
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Pirtch-unsigned-ipa
           path: Pirtch-unsigned.ipa
       - name: Upload build logs
-        if: failure()
-        uses: actions/upload-artifact@v6
+        if: always()
+        uses: actions/upload-artifact@v7
         with:
           name: build-logs
           path: |
