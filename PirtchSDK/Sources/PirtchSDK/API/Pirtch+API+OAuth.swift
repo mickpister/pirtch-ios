@@ -54,7 +54,7 @@ extension Pirtch.API.OAuth {
     /// # Last Update
     ///   2021/1/29
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/apps/oauth/)
+    ///   [Document](https://docs.joinmastodon.org/methods/apps/oauth/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -79,7 +79,7 @@ extension Pirtch.API.OAuth {
     /// # Last Update
     ///   2021/2/2
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/apps/oauth/)
+    ///   [Document](https://docs.joinmastodon.org/methods/apps/oauth/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -128,7 +128,7 @@ extension Pirtch.API.OAuth {
     /// # Last Update
     ///   2021/2/9
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/apps/oauth/)
+    ///   [Document](https://docs.joinmastodon.org/methods/apps/oauth/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

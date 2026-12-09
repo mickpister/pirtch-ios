@@ -20,7 +20,7 @@ extension Pirtch.API.Suggestions {
     /// Version history:
     /// 2.4.3 - added
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/accounts/suggestions/)
+    ///   [Document](https://docs.joinmastodon.org/methods/accounts/suggestions/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

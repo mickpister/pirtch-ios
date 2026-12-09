@@ -23,7 +23,7 @@ extension Pirtch.API.Media {
     /// # Last Update
     ///   2021/3/18
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/statuses/media/)
+    ///   [Document](https://docs.joinmastodon.org/methods/statuses/media/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -148,7 +148,7 @@ extension Pirtch.API.Media {
     /// # Last Update
     ///   2021/8/9
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/statuses/media/)
+    ///   [Document](https://docs.joinmastodon.org/methods/statuses/media/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -193,7 +193,7 @@ extension Pirtch.API.Media {
     /// # Last Update
     ///   2021/3/18
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/statuses/media/)
+    ///   [Document](https://docs.joinmastodon.org/methods/statuses/media/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

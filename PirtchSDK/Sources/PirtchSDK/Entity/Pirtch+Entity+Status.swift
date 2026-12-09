@@ -18,7 +18,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2021/2/23
     /// # Reference
-    ///  [Document](https://docs.joinpirtch.org/entities/status/)
+    ///  [Document](https://docs.joinmastodon.org/entities/status/)
     public final class Status: Codable, Sendable {
         
         public typealias ID = String

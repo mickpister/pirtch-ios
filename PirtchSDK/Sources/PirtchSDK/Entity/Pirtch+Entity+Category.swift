@@ -24,7 +24,7 @@ extension Pirtch.Entity {
         }
         
         /// # Reference
-        ///   https://joinpirtch.org/communities
+        ///   https://joinmastodon.org/communities
         public enum Kind: RawRepresentable, Codable, Sendable {
             
             case general

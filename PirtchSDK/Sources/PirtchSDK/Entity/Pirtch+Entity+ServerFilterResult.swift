@@ -16,7 +16,7 @@ extension Pirtch.Entity {
     /// # Last Update
     ///   2025.03.27
     /// # Reference
-    ///  [Document](https://docs.joinpirtch.org/entities/FilterResult/)
+    ///  [Document](https://docs.joinmastodon.org/entities/FilterResult/)
     public struct ServerFilterResult: Codable, Sendable {
         public let filter: Pirtch.Entity.FilterV2 //  The filter that was matched.
         public let keywordMatches: [String]?  // The keyword within the filter that was matched.

@@ -35,7 +35,7 @@ extension Pirtch.API.Notifications {
     /// # Last Update
     ///   2025/01/8
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/grouped_notifications/)
+    ///   [Document](https://docs.joinmastodon.org/methods/grouped_notifications/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -69,7 +69,7 @@ extension Pirtch.API.Notifications {
     /// # Last Update
     ///   2021/4/1
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/notifications/)
+    ///   [Document](https://docs.joinmastodon.org/methods/notifications/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"
@@ -112,7 +112,7 @@ extension Pirtch.API.Notifications {
     /// # Last Update
     ///   2021/4/1
     /// # Reference
-    ///   [Document](https://docs.joinpirtch.org/methods/notifications/)
+    ///   [Document](https://docs.joinmastodon.org/methods/notifications/)
     /// - Parameters:
     ///   - session: `URLSession`
     ///   - domain: Pirtch instance domain. e.g. "example.com"

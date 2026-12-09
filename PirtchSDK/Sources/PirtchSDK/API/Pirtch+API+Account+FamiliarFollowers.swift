@@ -8,7 +8,7 @@
 import Foundation
 import Combine
 
-// https://github.com/pirtch/pirtch/pull/17700
+// https://github.com/mastodon/mastodon/pull/17700
 extension Pirtch.API.Account {
     
     private static func familiarFollowersEndpointURL(domain: String) -> URL {
