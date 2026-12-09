@@ -7,12 +7,12 @@
 
 import Foundation
 import CoreDataStack // for PirtchEmoji, which is not an NSManagedObject
-import PirtchMeta
+import MastodonMeta
 import PirtchSDK
 
 extension Collection where Element == PirtchEmoji {
-    public var asDictionary: PirtchContent.Emojis {
-        var dictionary: PirtchContent.Emojis = [:]
+    public var asDictionary: MastodonContent.Emojis {
+        var dictionary: MastodonContent.Emojis = [:]
         for emoji in self {
             dictionary[emoji.code] = emoji.url
         }
@@ -21,8 +21,8 @@ extension Collection where Element == PirtchEmoji {
 }
 
 extension Collection where Element == Pirtch.Entity.Emoji {
-    public var asDictionary: PirtchContent.Emojis {
-        var dictionary: PirtchContent.Emojis = [:]
+    public var asDictionary: MastodonContent.Emojis {
+        var dictionary: MastodonContent.Emojis = [:]
         for emoji in self {
             dictionary[emoji.shortcode] = emoji.url
         }
